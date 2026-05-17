@@ -318,10 +318,10 @@ Plan Mode의 `ExitPlanMode`가 좋은 사례다 — 계획 단계와 실행 단�
 
 [^bea]: Anthropic. (2024, December). [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents). *Anthropic Research Blog*. — 에이전트 패턴 분류(Orchestrator-Workers, Evaluator-Optimizer 등), 컨텍스트 품질을 핵심 성능 레버로 제시. **A등급** (Anthropic 공식 발행물).
 
-[^ce]: Anthropic Engineering. (2025). *Context Engineering for Agents*. — 적절한 정보를 적절한 형식으로 적절한 시점에 제공하는 컨텍스트 엔지니어링의 정의와 구성 요소. **A등급** (Anthropic 공식 발행물).
+[^ce]: Anthropic Engineering. *"Effective context engineering for AI agents"*. — 적절한 정보를 적절한 형식으로 적절한 시점에 제공하는 컨텍스트 엔지니어링의 정의와 구성 요소. <https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents>. **A등급** (Anthropic 공식 발행물).
 
 [^litm]: Liu et al. (2023). [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172). *arXiv*. — 컨텍스트 길이 증가에 따라 중간 위치 정보의 활용도가 하락하는 현상 실증. **B등급** (학술 논문, 동료 검토 완료).
 
-[^sdk]: Anthropic. (2025). [Claude Agent SDK — Agents and Tools](https://docs.anthropic.com/en/docs/agents-and-tools). *Anthropic Documentation*. — 컨텍스트 컴팩션, Managed Agents, 멀티-턴 상태 관리 기능 공식 명세. **A등급** (Anthropic 공식 문서).
+[^sdk]: Anthropic Engineering. *"Building agents with the Claude Agent SDK"*. — 에이전트 빌드의 기본 구조와 컨텍스트·도구 통합 방식을 설명한 공식 글. <https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk>. **A등급** (Anthropic 공식 발행물).
 
 [^harness]: Anthropic Engineering. (2025). [Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). *Anthropic Engineering Blog*. — 장기 에이전트에서의 컨텍스트 관리, 도구 출력 처리, 에러 복구 전략. **A등급** (Anthropic 공식 발행물).
