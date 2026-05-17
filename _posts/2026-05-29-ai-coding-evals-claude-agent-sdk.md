@@ -350,14 +350,13 @@ jobs:
 
 Anthropic이 2026년 4월 공개한 AI 코딩 에이전트 회귀 포스트모템은, 실제 배포 환경에서 에이전트 회귀가 어떤 방식으로 발생하고 어떻게 탐지됐는지를 서술한다.[^postmortem]
 
-### 회귀의 발생 경로
+### 회귀가 통과한 지점들
 
-포스트모템이 확인한 회귀의 발생 경로는 다음 패턴이었다.
+포스트모템은 회귀가 어떤 단계를 통과해 사용자 환경까지 도달했는지를 솔직하게 짚는다. 구체 수치·시점은 원문에 위임하고, 이 글에서는 *evals 설계에 시사하는 일반화된 패턴*만 정리한다.
 
-1. **모델 마이너 버전 업데이트** — 배포팀이 "마이너 업데이트"로 분류해 eval 없이 배포
-2. **특정 패턴 코드 생성 품질 저하** — 특정 상황에서의 오류율 상승
-3. **탐지 지연** — 모니터링이 토큰 수·응답 시간만 추적하고 출력 품질은 미추적
-4. **사용자 보고로 최초 발견** — 내부 게이트가 아닌 외부 피드백으로 회귀 확인
+1. **마이너 변경의 위험 과소평가** — "작은 변경"이라는 자체 판단이 평가 게이트를 건너뛰는 빌미가 될 수 있다.
+2. **품질이 아닌 인프라 메트릭에만 기댄 모니터링** — 응답 시간·토큰 수 같은 지표가 정상이어도 출력 품질은 별도 신호로 잡아야 한다.
+3. **내부 게이트 부재로 외부 피드백이 1차 탐지 채널이 되는 구조** — 사용자가 먼저 보고하면 그 시점에 이미 영향 반경이 넓어져 있다.
 
 ### 세 가지 핵심 교훈
 
@@ -467,14 +466,14 @@ AI 코딩 에이전트의 evals는 "있으면 좋은 것"이 아니라 **"배포
 
 [^agentsdk]: Anthropic, *Claude Agent SDK 문서*. <https://docs.anthropic.com/en/docs/claude-code/sdk>
 
-[^postmortem]: Anthropic Engineering, *AI Coding Agent Regression Postmortem (2026-04-23)*. Anthropic 엔지니어링 블로그, 2026년 4월. <https://www.anthropic.com/engineering/coding-agent-regression-postmortem-2026-04-23>
+[^postmortem]: Anthropic Engineering, *"An update on recent Claude Code quality reports"* (April 23 postmortem), 2026-04. Claude Code 품질 저하 보고에 대한 원인·조치·교훈을 정리한 공식 포스트모템. <https://www.anthropic.com/engineering/april-23-postmortem>
 
 ### B등급 (방향성 참고용, 본문 직접 인용 없음)
 
-- OpenAI Evals, 오픈소스 평가 프레임워크. <https://github.com/openai/evals>
-- HELM (Holistic Evaluation of Language Models), Stanford CRFM. <https://crfm.stanford.edu/helm/>
-- Hamel Husain, *"Your AI Product Needs Evals"*. <https://hamel.dev/blog/posts/evals/>
-- Brainlid, *"How to Build an LLM Eval Pipeline"*. <https://blog.brainlid.org/posts/llm-eval-pipeline/>
+- InfoQ, *"Anthropic Introduces Agent-Based Code Review for Claude Code"*, 2026-04. <https://www.infoq.com/news/2026/04/claude-code-review/>
+- adwaitx, *"Claude Agent Skills Can Now Test, Benchmark, and Fix Themselves"* — 2026-03 Skill 자기 평가 업데이트 정리. <https://www.adwaitx.com/claude-agent-skills-skill-creator-evals/>
+- Promptfoo Docs, *"Claude Agent SDK Provider"* — 외부 eval 프레임워크의 Claude Agent SDK 연동. <https://www.promptfoo.dev/docs/providers/claude-agent-sdk/>
+- TribeAI, *"claude-evals — Production eval framework for Claude Agent SDK"* (OSS). Anthropic이 공개한 eval 패턴을 Native SDK Hook으로 구현한 50-case 골든셋 예시. <https://github.com/TribeAI/claude-evals>
 
 ---
 
