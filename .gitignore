@@ -44,3 +44,9 @@ research/
 
 # Misc
 demopost
+
+# macOS
+.DS_Store
+
+# AQ worktrees
+.worktrees/
