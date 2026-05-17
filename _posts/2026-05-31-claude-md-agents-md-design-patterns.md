@@ -64,20 +64,20 @@ AGENTS.md는 특정 디렉터리에서 에이전트가 동작할 때 로드된�
 | 로드 시점 | 세션 시작 | 에이전트가 해당 디렉터리 탐색 시 |
 | 적용 범위 | 전역 또는 프로젝트 전체 | 특정 디렉터리 및 하위 |
 | 주요 용도 | 프로젝트 개요, 빌드 명령, 전역 규칙 | 모듈별 아키텍처, 지역 규칙, 금지 사항 |
-| 파일 크기 권장 | 200 라인 이하 | 50~100 라인 |
+| 파일 크기 권장 | 짧고 간결 (커뮤니티 운영 기준 200줄 안팎) | 더 짧게 (50~100줄 안팎) |
 
 > CLAUDE.md를 "온보딩 문서"로, AGENTS.md를 "팀별 운영 매뉴얼"로 비유하면 구분이 쉽다.
 {: .prompt-tip }
 
 ---
 
-## 2. 200 라인 원칙
+## 2. "짧게 유지하라" — 공식 원칙과 커뮤니티의 200줄 기준
 
-Anthropic의 공식 Claude Code Best Practices 문서는 CLAUDE.md를 **200 라인 이하**로 유지하도록 권장한다.[^anthropic-bestpractices]
+Anthropic의 *Best practices for Claude Code* 문서는 CLAUDE.md에 대해 *"keep it short and human-readable"*, *"keep it concise"* 를 권장하며, 각 줄에 대해 *"Would removing this cause Claude to make mistakes?"* 라는 질문을 던져 가지치기하라고 안내한다.[^anthropic-bestpractices] 공식 문서가 명시한 절대 수치는 없지만, 실무 커뮤니티에서는 이 원칙을 **약 200줄 안팎**의 운영 기준으로 자리 잡혀 있다 — 이 글에서도 그 200줄 기준을 작업 잣대로 사용한다.
 
-[^anthropic-bestpractices]: Anthropic, "Claude Code Best Practices", 2025. CLAUDE.md 파일을 간결하게 유지하고 컨텍스트 낭비를 피할 것을 권장한다. 공식 문서 참고: [https://www.anthropic.com/engineering/claude-code-best-practices](https://www.anthropic.com/engineering/claude-code-best-practices)
+[^anthropic-bestpractices]: Anthropic, *"Best practices for Claude Code"* — Claude Code Docs. CLAUDE.md를 "short and human-readable / concise"로 유지하고, 각 줄에 대해 *"Would removing this cause Claude to make mistakes?"* 라고 자문해 가지치기하라고 권장한다. <https://code.claude.com/docs/en/best-practices>
 
-### 왜 200 라인인가
+### 왜 짧게 유지해야 하는가
 
 CLAUDE.md는 **모든 요청마다** 컨텍스트에 포함된다. 500줄짜리 CLAUDE.md는 간단한 질문 하나에도 그 500줄이 통째로 주입된다. 이는 두 가지 문제를 만든다.
 
@@ -448,7 +448,7 @@ CLAUDE.md와 AGENTS.md는 AI 에이전트의 행동을 결정하는 구조 문�
 
 ### A등급 — 공식 문서 및 1차 자료
 
-- [Anthropic, "Claude Code Best Practices"](https://www.anthropic.com/engineering/claude-code-best-practices) — CLAUDE.md 200 라인 권장, @import 문법, 모듈화 전략 근거
+- [Anthropic, "Best practices for Claude Code"](https://code.claude.com/docs/en/best-practices) — CLAUDE.md 200 라인 권장, @import 문법, 모듈화 전략 근거
 - [Anthropic, "Claude Code 공식 문서"](https://docs.anthropic.com/en/docs/claude-code/overview) — CLAUDE.md 로드 메커니즘, AGENTS.md 동작 방식
 
 ### B등급 — 블로그 및 커뮤니티 자료 (링크·요약만)
