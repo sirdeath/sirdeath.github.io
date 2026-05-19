@@ -99,7 +99,7 @@ flowchart TD
 
 ### 기원과 설계 원칙
 
-SWE-bench는 2023년 Princeton과 Chicago 대학 연구팀이 발표한 벤치마크다.[^swebench-paper] 핵심 아이디어는 단순하다: GitHub의 인기 Python 오픈소스 저장소에서 실제로 닫힌 이슈와 그 이슈를 해결한 PR을 수집하고, 모델이 그 이슈만 보고 동일한(또는 동등한) 패치를 생성할 수 있는지 테스트한다.[^swebench-repo]
+SWE-bench는 2023년 Carlos Jimenez 외 연구자들이 발표한 벤치마크다.[^swebench-paper] 핵심 아이디어는 단순하다: GitHub의 인기 Python 오픈소스 저장소에서 실제로 닫힌 이슈와 그 이슈를 해결한 PR을 수집하고, 모델이 그 이슈만 보고 동일한(또는 동등한) 패치를 생성할 수 있는지 테스트한다.[^swebench-repo]
 
 평가 방식:
 
@@ -114,21 +114,23 @@ SWE-bench는 2023년 Princeton과 Chicago 대학 연구팀이 발표한 벤치�
 
 SWE-bench는 현재 4가지 주요 서브셋을 제공한다.[^swebench]
 
-| 서브셋 | 크기 | 특징 |
-|-------|------|------|
-| **Full** | 2,294 tasks | 전체 셋. 공식 수치 기준은 Verified로 이동하는 추세 |
-| **Lite** | 300 tasks | 자기완결적(self-contained) 이슈 선별. 빠른 비교에 사용 |
-| **Verified** | 500 tasks | SWE-bench 팀이 수작업으로 품질 검증한 서브셋. **현재 리더보드 메인 기준** |
-| **Multilingual** | 다수 | Python 이외 언어(JavaScript, TypeScript, Java 등) 저장소로 확장 |
+| 서브셋 | 특징 |
+|-------|------|
+| **Full** | 전체 셋. 공식 비교 기준은 Verified로 이동하는 추세 |
+| **Lite** | 자기완결적(self-contained) 이슈 선별. 빠른 비교에 사용 |
+| **Verified** | **500 problems**[^swebench-repo] — SWE-bench 팀이 수작업으로 품질 검증한 서브셋, **현재 리더보드 메인 기준** |
+| **Multilingual** | Python 이외 언어로 확장 |
+
+(각 서브셋의 정확한 태스크 개수는 swebench.com 공식 페이지에서 확인하라.)
 
 **Multimodal** 버전은 이슈 설명에 스크린샷·다이어그램 등 이미지가 포함된 태스크를 다루며, 별도의 멀티모달 역량 평가에 활용된다.
 
 > 리더보드에서 "SWE-bench 점수"라는 표현을 볼 때, Verified인지 Lite인지 Full인지를 반드시 확인해야 한다. 셋에 따라 순위가 달라질 수 있다.
 {: .prompt-warning }
 
-### 점수 읽기 — 본 글 작성 시점(2026-06) 기준
+### 점수 읽기 — 시점 명시 원칙
 
-리더보드 상위 모델들의 SWE-bench Verified 점수는 본 글 작성 시점(2026-06) 기준으로 상위권이 50–70%대에 위치해 있다.[^swebench] 정확한 순위와 수치는 리더보드가 매주 갱신되므로, 의사결정에 활용할 때는 **swebench.com에서 최신 수치를 직접 확인**하는 것을 원칙으로 한다.
+SWE-bench Verified 점수는 새 모델·새 스캐폴딩이 제출될 때마다 갱신된다. 본 글은 구체적 수치를 본문에서 인용하지 않는다. 의사결정에 활용할 때는 **swebench.com 리더보드에서 최신 수치를 직접 확인**한다.[^swebench] 인용 시에는 *모델 ID·캡처 날짜·서브셋·스캐폴딩 포함 여부* 4가지를 함께 표기하는 것을 원칙으로 한다.
 
 점수 해석 시 주의사항:
 
@@ -144,7 +146,7 @@ SWE-bench는 현재 4가지 주요 서브셋을 제공한다.[^swebench]
 
 SWE-Lancer는 2025년 OpenAI 연구팀이 발표한 벤치마크다.[^swelancer-paper] 기존 SWE-bench와 다른 축을 측정하고자 했다: GitHub 이슈 해결 능력이 아니라, **실제 돈이 오가는 프리랜서 계약**을 완수하는 능력.
 
-Upwork 플랫폼에서 실제로 완료된 소프트웨어 엔지니어링 계약 1,400여 개를 수집했다.[^swelancer-repo] 각 태스크에는 실제 계약 금액이 달러로 태깅되어 있어, 모델의 성공률을 "달성한 계약 금액의 합"으로도 표현할 수 있다.
+논문은 Upwork 플랫폼의 실제 프리랜서 소프트웨어 엔지니어링 태스크 *"1,400+"* 개를 수집했고, 태스크 단가는 *"$50 bug fixes to $32,000 feature implementations"* 범위로 명시되어 있다 (총 환산액 약 $1M).[^swelancer-paper] 각 태스크에 실제 계약 금액이 달러로 태깅되므로, 성공률을 "달성한 계약 금액의 합"으로도 표현할 수 있다.
 
 ### IC 트랙과 PM 트랙
 
@@ -155,22 +157,17 @@ SWE-Lancer는 두 개의 트랙으로 구성된다.[^swelancer-paper]
 - 평가 방식: 제공된 테스트 스위트 통과 여부 (SWE-bench와 유사)
 - 난이도 특징: 요구사항이 불명확하거나 기존 코드와 통합이 필요한 경우 포함
 
-**PM(Project Manager) 트랙**
-- 사양(specification) 생성 태스크: 클라이언트 요구사항을 기술 사양서로 변환한다
-- 평가 방식: LLM-as-judge로 사양의 완전성·정확성·구현 가능성 평가
-- 목적: 구현 전 단계의 요구사항 분석·문서화 역량 측정
+**SWE Manager 트랙**
+- 관리자형 태스크: 논문은 "models choose between technical implementation proposals" 즉 모델이 여러 기술 제안 중에서 선택하는 방식으로 평가
+- 비교 기준: 원래 고용된 매니저의 실제 선택과 대조
 
 ### Diamond Split
 
-Diamond Split은 전체 태스크 중 **계약 금액 $500 이상**인 고가 태스크만 모은 서브셋이다.[^swelancer-paper] 이 서브셋은 난이도가 높은 복잡한 태스크를 대표하며, 동시에 성공 시 "얼마의 경제적 가치를 창출했는가"를 더 명확하게 보여준다.
-
-전체 $1M 환산 풀에서 Diamond Split이 차지하는 비중이 크기 때문에, 상위권 모델의 경제적 성취 지표로 자주 인용된다.
+논문은 공개 평가 split으로 *"SWE-Lancer Diamond"* 를 함께 공개했다.[^swelancer-paper] Diamond Split의 정확한 임계값·태스크 개수는 abstract에 명시되어 있지 않으므로, 정확한 수치는 저장소(`openai/SWELancer-Benchmark`) 또는 페이퍼 본문에서 확인한다.[^swelancer-repo]
 
 ### 공식 결론
 
-원 논문의 공식 결론은 명확하다: 당시 최고 성능 모델들도 IC 트랙에서 낮은 성공률을 기록했다.[^swelancer-paper] 특히 고난이도 Diamond Split에서의 성공률은 더 낮았다. 논문은 이를 두고 "현실 프리랜서 업무와 현재 AI 역량 사이에 여전히 상당한 간극이 있다"고 평가했다.
-
-본 글 작성 시점(2026-06) 기준 최신 점수는 저장소에서 확인한다.[^swelancer-repo]
+원 논문 abstract의 결론은 명확하다 — 당시 frontier 모델들도 *대다수의 태스크를 풀지 못했다*: *"Frontier models are still unable to solve the majority of tasks."*[^swelancer-paper] 본 글 작성 시점의 최신 점수는 저장소에서 확인한다.[^swelancer-repo]
 
 > SWE-Lancer는 테스트 스위트 통과 외에 경제적 가치 달성 여부를 측정한다는 점에서 SWE-bench와 다르다. 같은 "% resolved" 숫자라도 두 벤치마크에서 의미하는 난이도가 다르다.
 {: .prompt-tip }
