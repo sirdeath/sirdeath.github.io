@@ -50,14 +50,14 @@ GitHub Spec Kit README의 핵심 명제는 하나다: **specifications become ex
 
 ### 요구사항 및 설치
 
-Specify CLI는 **Python 3.11 이상**이 필요하다. 설치는 `uv tool install`로 수행한다.[^spec-kit-readme]
+Specify CLI는 **Python 3.11 이상**과 `uv` 도구가 필요하다. README가 제시하는 정확한 설치 명령은 다음과 같다.[^spec-kit-readme]
 
 ```bash
 # Python 3.11+ 확인
 python --version
 
-# uv tool install로 specify 설치
-uv tool install specify
+# Specify CLI 설치 (vX.Y.Z는 최신 릴리스 태그로 교체)
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@vX.Y.Z
 
 # 설치 확인
 specify --version
@@ -68,14 +68,14 @@ specify --version
 ### 프로젝트 초기화
 
 ```bash
-# Claude Code를 에이전트로 지정하여 초기화
-specify init my-project --integration claude-code
-
-# GitHub Copilot과 통합하는 경우
+# GitHub Copilot 통합 예시 (README 표기)
 specify init my-project --integration copilot
+
+# 현재 디렉토리에 초기화
+specify init .
 ```
 
-`--integration <agent>` 플래그가 핵심이다. 초기화 시 지정한 에이전트에 맞게 slash command 형식과 컨텍스트 주입 방식이 조정된다.[^spec-kit-readme]
+`--integration <agent>` 플래그가 핵심이다. README는 *"30+ AI 코딩 에이전트 통합 지원"* 을 명시하며, 실제 사용 가능한 에이전트 값은 최신 README의 통합 카탈로그에서 확인한다.[^spec-kit-readme]
 
 ### 출력 디렉토리 구조
 
@@ -98,19 +98,19 @@ my-project/
 
 ## 3. 커맨드 체인 4단계
 
-Spec Kit의 핵심은 **4단계 커맨드 체인**이다. 각 단계는 독립적인 산출물을 만들며, 이전 단계의 산출물을 다음 단계의 입력으로 사용한다.[^spec-kit-readme]
+Spec Kit의 핵심은 **5개 핵심 슬래시 커맨드(slash command) 체인**이다. **모든 단계는 CLI가 아닌 AI 에이전트와의 대화 안에서 호출하는 슬래시 커맨드** 다 — `specify` CLI는 프로젝트 초기화(`specify init`)와 확장·프리셋 관리용이며, 스펙 생성·계획·태스크·구현은 모두 슬래시 커맨드로 진행한다.[^spec-kit-readme]
 
 ```mermaid
 flowchart TD
     A[요구사항 / GitHub Issue] --> B["/speckit.constitution\n에이전트 슬래시 커맨드"]
     B --> B2["constitution.md\n프로젝트 헌법"]
-    B2 --> C["specify specify\nCLI 커맨드"]
+    B2 --> C["/speckit.specify\n에이전트 슬래시 커맨드"]
     C --> C2["spec.md\n기능 스펙"]
-    C2 --> D["specify plan\nCLI 커맨드"]
+    C2 --> D["/speckit.plan\n에이전트 슬래시 커맨드"]
     D --> D2["plan.md\n구현 계획"]
-    D2 --> E["specify tasks\nCLI 커맨드"]
+    D2 --> E["/speckit.tasks\n에이전트 슬래시 커맨드"]
     E --> E2["tasks.md\n세분화 태스크"]
-    E2 --> F["specify implement\n구현 실행"]
+    E2 --> F["/speckit.implement\n에이전트 슬래시 커맨드"]
 
     style B fill:#e3f2fd,stroke:#1565c0
     style B2 fill:#bbdefb,stroke:#1565c0
@@ -125,40 +125,39 @@ flowchart TD
 
 ### 1단계: `/speckit.constitution` — 헌법 정의
 
-`/speckit.constitution`은 **슬래시 커맨드(slash command)** 다. CLI가 아니라 AI 에이전트와의 대화 안에서 호출한다. Claude Code에서 `/speckit.constitution`을 입력하면 에이전트가 프로젝트의 불변 규약을 `.specify/constitution.md`에 작성한다.
+AI 에이전트(Claude Code, Copilot 등)와의 대화에서 `/speckit.constitution`을 입력하면 에이전트가 프로젝트의 불변 규약을 작성한다.
 
 `constitution.md`에는 다음이 포함된다:
 - 프로젝트의 핵심 목적과 설계 원칙
 - 코드 컨벤션과 아키텍처 제약
 - 에이전트가 따라야 할 금지 패턴
 
-### 2단계: `specify specify` — 스펙 생성
+### 2단계: `/speckit.specify` — 스펙 생성
 
-```bash
-specify specify "로그인 기능 구현"
+에이전트 대화에서:
+
+```
+/speckit.specify 로그인 기능 구현
 ```
 
-자연어 요구사항을 입력으로 받아 구조화된 `spec.md`를 생성한다. 스펙에는 완료 기준(Acceptance Criteria), 범위, 제약 조건이 포함된다. 이 명령이 AI를 호출해 문서를 생성하므로, 결과물은 반드시 사람이 검토·확정해야 한다.
+자연어 요구사항을 입력으로 받아 구조화된 `spec.md`를 생성한다. 스펙에는 완료 기준(Acceptance Criteria), 범위, 제약 조건이 포함된다. AI가 문서를 생성하므로 결과물은 반드시 사람이 검토·확정해야 한다.
 
-### 3단계: `specify plan` — 구현 계획
+### 3단계: `/speckit.plan` — 구현 계획
 
-```bash
-specify plan specs/spec.md
+```
+/speckit.plan
 ```
 
 `spec.md`를 읽고 에이전트가 실행할 수 있는 `plan.md`를 생성한다. 어떤 파일을 어떤 순서로 수정할지, 어떤 판단을 내렸는지가 명시된다.
 
-### 4단계: `specify tasks` + `specify implement`
+### 4단계: `/speckit.tasks` + `/speckit.implement`
 
-```bash
-# plan.md → tasks.md 세분화
-specify tasks specs/plan.md
-
-# tasks.md 기반 구현 실행
-specify implement
+```
+/speckit.tasks
+/speckit.implement
 ```
 
-`tasks.md`는 `plan.md`를 에이전트가 체크오프할 수 있는 원자적(atomic) 태스크 목록으로 분해한다. `specify implement`는 이 태스크 목록을 통합 AI 에이전트에게 전달하여 실행한다.
+`tasks.md`는 `plan.md`를 에이전트가 체크오프할 수 있는 원자적(atomic) 태스크 목록으로 분해한다. `/speckit.implement`는 이 태스크 목록을 따라 구현을 진행한다. README는 추가로 `/speckit.taskstoissues`(tasks를 GitHub issue로 변환)도 핵심 커맨드로 제공한다.[^spec-kit-readme]
 
 > 4개의 파일(constitution · spec · plan · tasks)이 모두 Git 이력에 남는다. "왜 이렇게 구현됐는가"를 추적할 수 있는 스펙 이력이 자동으로 형성된다.
 {: .prompt-tip }
@@ -171,11 +170,11 @@ Spec Kit은 메인 체인 외에 3가지 보조 슬래시 커맨드를 제공한
 
 ### `/speckit.clarify` — 명세 명확화
 
-스펙의 모호한 부분을 에이전트가 질문 형식으로 되짚어 명확화한다. `specify specify` 전에 사용하면 스펙 품질이 높아진다. 요구사항이 불명확할 때 먼저 `/speckit.clarify`를 호출하고, 명확화된 요구사항으로 `specify specify`를 실행하는 것이 권장 순서다.
+스펙의 모호한 부분을 에이전트가 질문 형식으로 되짚어 명확화한다. `/speckit.specify` 전에 사용하면 스펙 품질이 높아진다. 요구사항이 불명확할 때 먼저 `/speckit.clarify`를 호출하고, 명확화된 요구사항으로 `/speckit.specify`를 실행하는 것이 권장 순서다.
 
 ### `/speckit.analyze` — 코드베이스 분석
 
-`specify specify` 전에 기존 코드베이스를 분석한다. 스펙이 현재 구조와 충돌하는 부분, 재사용 가능한 기존 컴포넌트를 사전에 파악한다. 신규 기능보다 기존 코드베이스에 기능을 추가하는 상황에서 특히 유용하다.
+`/speckit.specify` 전에 기존 코드베이스를 분석한다. 스펙이 현재 구조와 충돌하는 부분, 재사용 가능한 기존 컴포넌트를 사전에 파악한다. 신규 기능보다 기존 코드베이스에 기능을 추가하는 상황에서 특히 유용하다.
 
 ### `/speckit.checklist` — 구현 완료 체크리스트
 
@@ -282,28 +281,35 @@ AI가 스펙을 생성한다는 것은 **명세 슬롭(spec slop)** 위험을 �
 
 Spec Kit의 가치는 설치보다 한 사이클을 완주해봐야 실감된다. 규모가 작고 독립적인 기능 하나를 골라 다음 순서로 진행한다.
 
+**터미널** (CLI):
+
 ```bash
-# 1. 초기화 (Claude Code 통합)
-specify init my-feature --integration claude-code
+# 1. 초기화 (사용 가능한 통합 값은 README 카탈로그 참조)
+specify init my-feature --integration copilot
+cd my-feature
+```
 
-# 2. (에이전트 대화에서) 헌법 정의
-# /speckit.constitution
+**에이전트 대화** (Claude Code / Copilot 등에서 슬래시 커맨드):
 
-# 3. (에이전트 대화에서) 요구사항 명확화 (선택)
-# /speckit.clarify
+```
+# 2. 헌법 정의
+/speckit.constitution
+
+# 3. 요구사항 명확화 (선택)
+/speckit.clarify
 
 # 4. 스펙 생성
-specify specify "사용자 프로필 사진 업로드 기능"
+/speckit.specify 사용자 프로필 사진 업로드 기능
 
 # 5. spec.md 검토 및 확정 (사람이 직접 확인·수정)
 
 # 6. 계획 → 태스크 → 구현
-specify plan specs/spec.md
-specify tasks specs/plan.md
-specify implement
+/speckit.plan
+/speckit.tasks
+/speckit.implement
 
-# 7. (에이전트 대화에서) 완료 체크
-# /speckit.checklist
+# 7. 완료 체크
+/speckit.checklist
 ```
 
 이 흐름을 한 번 완주하면 산출물 4종(`constitution.md` · `spec.md` · `plan.md` · `tasks.md`)이 Git 이력에 남는다.
