@@ -131,14 +131,16 @@ jobs:
 | `pull_request` | PR 열기·업데이트 | 자동 리뷰 (비대화형) |
 | `issues` | 이슈 열기·편집 | 이슈 분석·레이블링 |
 
-### 대화형 vs 비대화형
+### 대화형 vs 자동 실행 (v1.0 자동 감지)
 
-| 방식 | 설명 | 입력 파라미터 |
+v1.0은 *mode 설정 자체를 없애고* 워크플로우 구성에 따라 자동으로 모드를 감지한다.[^action-docs]
+
+| 방식 | 설명 | 입력 |
 |:--|:--|:--|
-| **대화형** | `@claude` 멘션에 반응, 코멘트 맥락 추적 | 기본값 |
-| **비대화형** | 직접 프롬프트 실행, PR 열릴 때 자동 실행 | `direct_prompt` |
+| **대화형** (interactive) | `@claude` 멘션에 반응, 코멘트 맥락 추적 | `prompt` 생략 |
+| **자동 실행** (automation) | 트리거 즉시 지정 프롬프트 실행 | `prompt: "..."` |
 
-비대화형 예시 — PR이 열릴 때 자동으로 리뷰 코멘트를 단다:
+자동 실행 예시 — PR이 열릴 때 자동으로 리뷰 코멘트를 단다:
 
 ```yaml
 on:
@@ -156,7 +158,7 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          direct_prompt: |
+          prompt: |
             이 PR의 변경 사항을 검토하고 다음을 확인해 주세요:
             1. 명백한 버그 또는 로직 오류
             2. 보안 취약점 (SQL injection, XSS, 경로 순회 등)
@@ -168,35 +170,32 @@ jobs:
 
 ## 3. 주요 입력 파라미터
 
-`claude-code-action` v1의 핵심 입력 파라미터를 정리한다.[^action-docs]
+`claude-code-action` v1의 입력 인터페이스는 *통합된 prompt + CLI 패스스루 (`claude_args`)* 두 축이다.[^action-docs] 모델·턴 수·도구 허용·시스템 프롬프트 추가 등은 모두 별도 파라미터가 아니라 `claude_args`로 CLI 옵션을 그대로 넘긴다.
 
-| 파라미터 | 타입 | 기본값 | 설명 |
-|:--|:--|:--|:--|
-| `anthropic_api_key` | string | — | **필수.** Anthropic API 키 |
-| `github_token` | string | `${{ secrets.GITHUB_TOKEN }}` | GitHub 작업용 토큰 |
-| `model` | string | claude-sonnet-4-5 | 사용할 Claude 모델 |
-| `direct_prompt` | string | — | 비대화형 모드용 직접 프롬프트 |
-| `custom_instructions` | string | — | Claude에 추가할 지시 |
-| `allowed_tools` | string | — | 허용할 도구 목록 (쉼표 구분) |
-| `disallowed_tools` | string | — | 차단할 도구 목록 (쉼표 구분) |
-| `timeout_minutes` | number | 30 | 실행 타임아웃 (분) |
-| `max_turns` | number | — | 최대 대화 턴 수 |
+| 파라미터 | 타입 | 설명 |
+|:--|:--|:--|
+| `anthropic_api_key` | string | Claude API 인증 키 (직접 API 사용 시 필수) |
+| `github_token` | string | GitHub 작업용 토큰 (기본: `${{ secrets.GITHUB_TOKEN }}`) |
+| `prompt` | string | 지시 (자동 모드) 또는 생략 (대화형 모드) |
+| `claude_args` | string | Claude Code CLI 인자 패스스루 — `--max-turns`, `--model`, `--allowedTools`, `--disallowedTools`, `--append-system-prompt`, `--mcp-config` 등 |
+| `trigger_phrase` | string | 기본 `@claude` 외 사용자 정의 멘션 |
+| `plugin_marketplaces` | string (multi-line) | 설치할 플러그인 마켓플레이스 Git URL |
+| `plugins` | string (multi-line) | 설치할 플러그인 이름 |
+| `use_bedrock` / `use_vertex` | bool | Amazon Bedrock / Google Vertex AI 사용 |
 
 ```yaml
 - uses: anthropics/claude-code-action@v1
   with:
     anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-    model: claude-opus-4-7
-    timeout_minutes: 15
-    max_turns: 5
-    allowed_tools: "Bash,Read,Write,Edit"
-    custom_instructions: |
-      이 저장소는 Ruby on Rails 프로젝트입니다.
-      bundle exec rspec으로 테스트를 실행하세요.
-      CLAUDE.md의 규칙을 반드시 따르세요.
+    prompt: "PR 변경 사항을 리뷰하세요"
+    claude_args: |
+      --model claude-opus-4-7
+      --max-turns 5
+      --allowedTools "Bash,Read,Write,Edit"
+      --append-system-prompt "이 저장소는 Ruby on Rails 프로젝트입니다. bundle exec rspec으로 테스트를 실행하세요. CLAUDE.md의 규칙을 반드시 따르세요."
 ```
 
-> `model` 기본값은 릴리즈 시점에 따라 바뀔 수 있다. 비용이나 성능을 고정하려면 모델을 명시 지정하는 것이 좋다.
+> `claude_args`는 단순 문자열이므로 줄바꿈을 그대로 전달할 수 있는 multi-line YAML(`|`) 형식이 권장된다.
 {: .prompt-info }
 
 ---
@@ -224,7 +223,7 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          direct_prompt: |
+          prompt: |
             PR 변경 사항을 리뷰하고 개선 제안을 코멘트로 작성하세요.
 ```
 
@@ -246,7 +245,7 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          direct_prompt: |
+          prompt: |
             이 이슈를 분석하고 다음을 수행하세요:
             1. 버그/기능요청/문서 중 어느 유형인지 판단
             2. 재현 단계가 명확한지 확인
@@ -289,13 +288,13 @@ graph LR
 
 ---
 
-## 5. custom_instructions와 워크플로우 제어
+## 5. `claude_args`로 워크플로우 제어
 
-`custom_instructions`는 Claude가 작업을 시작할 때 주입되는 추가 지시다. 이를 활용하면 저장소 특성에 맞는 동작을 강제할 수 있다.
+v1.0에서 동작 제어는 모두 `claude_args`(Claude Code CLI 인자 패스스루)로 모인다. 시스템 프롬프트 추가는 `--append-system-prompt`, 도구 제한은 `--allowedTools` / `--disallowedTools` 옵션을 사용한다.
 
 ### CLAUDE.md 연동
 
-저장소에 `CLAUDE.md`가 있다면 Actions 환경에서도 자동으로 로드된다. 단, 저장소를 체크아웃한 경우에만 유효하다. `custom_instructions`에는 Actions 환경 특화 지시만 넣으면 된다.
+저장소에 `CLAUDE.md`가 있다면 Actions 환경에서도 자동으로 로드된다. 단, **`actions/checkout`을 먼저 실행해 저장소를 체크아웃해야** CLAUDE.md가 로드된다.[^action-docs] `--append-system-prompt`에는 Actions 환경 특화 지시만 추가하면 된다.
 
 ```yaml
 steps:
@@ -303,12 +302,11 @@ steps:
   - uses: anthropics/claude-code-action@v1
     with:
       anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-      custom_instructions: |
-        GitHub Actions 환경에서 실행 중입니다.
+      claude_args: |
+        --append-system-prompt "GitHub Actions 환경에서 실행 중입니다.
         - 대화형 명령어 실행 금지 (sudo, vim 등)
-        - 변경 사항은 PR 코멘트로 제안하되,
-          사용자가 명시적으로 요청하기 전에는 파일을 직접 수정하지 마세요
-        - 테스트: bundle exec rspec spec/ --format documentation
+        - 변경 사항은 PR 코멘트로 제안하되 사용자가 명시적으로 요청하기 전에는 파일을 직접 수정하지 마세요
+        - 테스트: bundle exec rspec spec/ --format documentation"
 ```
 
 ### 도구 제한으로 안전 경계 설정
@@ -317,39 +315,31 @@ steps:
 - uses: anthropics/claude-code-action@v1
   with:
     anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-    allowed_tools: "Read,Bash(git log),Bash(git diff)"
-    disallowed_tools: "Bash(rm),Bash(curl),Write"
-    custom_instructions: |
-      코드를 읽고 분석하되 파일 수정은 하지 마세요.
-      필요한 변경 사항은 코멘트로 제안만 하세요.
+    claude_args: |
+      --allowedTools "Read,Bash(git log:*),Bash(git diff:*)"
+      --disallowedTools "Bash(rm:*),Bash(curl:*),Write"
+      --append-system-prompt "코드를 읽고 분석하되 파일 수정은 하지 마세요. 필요한 변경 사항은 코멘트로 제안만 하세요."
 ```
 
-> `allowed_tools`와 `disallowed_tools`에서 `Bash(command-pattern)` 형식으로 특정 명령을 허용·차단할 수 있다.
+> `--allowedTools`와 `--disallowedTools`는 `Bash(command-pattern:*)` 형식으로 특정 명령을 허용·차단할 수 있다.
 {: .prompt-info }
 
-### 언어·프레임워크별 custom_instructions 예시
+### 언어·프레임워크별 `--append-system-prompt` 예시
 
 ```yaml
 # Rails 프로젝트
-custom_instructions: |
-  Ruby on Rails 7.1 프로젝트입니다.
+claude_args: |
+  --append-system-prompt "Ruby on Rails 7.1 프로젝트입니다.
   - 테스트: bundle exec rspec
   - 린트: bundle exec rubocop
-  - DB 마이그레이션은 직접 실행하지 말고 제안만 하세요
+  - DB 마이그레이션은 직접 실행하지 말고 제안만 하세요"
 
 # TypeScript 프로젝트
-custom_instructions: |
-  TypeScript + Next.js 프로젝트입니다.
+claude_args: |
+  --append-system-prompt "TypeScript + Next.js 프로젝트입니다.
   - 빌드: npm run build
   - 테스트: npm test
-  - any 타입 사용 금지, unknown + 타입 가드 사용
-
-# Python 프로젝트
-custom_instructions: |
-  Python 3.11 프로젝트입니다.
-  - 테스트: pytest -v
-  - 포맷: black . && isort .
-  - 타입 힌트 필수
+  - any 타입 사용 금지, unknown + 타입 가드 사용"
 ```
 
 ---
@@ -393,12 +383,19 @@ jobs:
 #### 2단계 — 타임아웃과 턴 제한
 
 ```yaml
-- uses: anthropics/claude-code-action@v1
-  with:
-    anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-    timeout_minutes: 10   # 기본 30분 → 10분으로 단축
-    max_turns: 5          # 대화 턴 최대 5회로 제한
+jobs:
+  claude:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10   # workflow job 레벨 타임아웃
+    steps:
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: --max-turns 5   # 대화 턴 상한
 ```
+
+> 액션 자체의 *timeout 파라미터는 없으며*, GitHub Actions의 job 레벨 `timeout-minutes`를 사용한다. 턴 제한은 `claude_args: --max-turns N`으로 전달한다.
+{: .prompt-info }
 
 #### 3단계 — 태스크에 맞는 모델 선택
 
@@ -432,8 +429,8 @@ graph TD
     D -->|"이미 실행 중"| E["이전 실행 취소"]
     D -->|"새 실행"| F["Actions Runner 시작"]
     E --> F
-    F --> G["timeout_minutes 타이머 시작"]
-    G --> H{"max_turns\n초과?"}
+    F --> G["job timeout-minutes 타이머 시작"]
+    G --> H{"claude_args --max-turns\n초과?"}
     H -->|"초과"| I["❌ 강제 종료"]
     H -->|"미초과"| J["Claude 실행"]
     J --> K["PR 코멘트 게시"]
@@ -449,63 +446,53 @@ graph TD
 
 `claude-code-action` v1.0은 v0(베타) 대비 입력 파라미터와 동작 방식이 변경됐다.[^action-docs]
 
-### Breaking Changes 요약표
+### Breaking Changes 요약표 (공식)
 
-| 항목 | v0 (베타) | v1 (GA) |
+v1.0의 주요 변경은 **mode 자동 감지**와 **별도 파라미터들의 `claude_args` 통합**이다.[^action-docs]
+
+| 항목 | v0 (beta) | v1.0 (GA) |
 |:--|:--|:--|
-| 액션 참조 | `@beta` 또는 `@v0.x` | `@v1` |
-| API 키 파라미터 | `anthropic-api-key` | `anthropic_api_key` (언더스코어) |
-| GitHub 토큰 파라미터 | `github-token` | `github_token` (언더스코어) |
-| 모델 기본값 | claude-3-5-sonnet | claude-sonnet-4-5 |
-| 타임아웃 파라미터 | `timeout` | `timeout_minutes` |
-| 도구 허용 파라미터 | `allowed-tools` | `allowed_tools` (언더스코어) |
-| 도구 차단 파라미터 | `disallowed-tools` | `disallowed_tools` (언더스코어) |
-| 커스텀 지시 파라미터 | `additional-instructions` | `custom_instructions` |
-| 직접 프롬프트 파라미터 | `prompt` | `direct_prompt` |
-| 저장소 자동 체크아웃 | 내장 | 제거 (명시적 `actions/checkout` 필요) |
+| 액션 참조 | `@beta` | `@v1` |
+| `mode` | `"tag"` 또는 `"agent"` | *(제거 — 자동 감지)* |
+| `direct_prompt` | 별도 입력 | `prompt` |
+| `override_prompt` | 별도 입력 | `prompt` (GitHub 변수 포함) |
+| `custom_instructions` | 별도 입력 | `claude_args: --append-system-prompt` |
+| `max_turns` | 별도 입력 | `claude_args: --max-turns` |
+| `model` | 별도 입력 | `claude_args: --model` |
+| `allowed_tools` | 별도 입력 | `claude_args: --allowedTools` |
+| `disallowed_tools` | 별도 입력 | `claude_args: --disallowedTools` |
+| `claude_env` | 별도 입력 | `settings` JSON 형식 |
 
 ### 마이그레이션 예시
 
 ```yaml
-# v0 (베타) — 마이그레이션 전
+# v0 (beta) — 마이그레이션 전
 - uses: anthropics/claude-code-action@beta
   with:
-    anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
-    github-token: ${{ secrets.GITHUB_TOKEN }}
-    allowed-tools: "Bash,Read"
-    additional-instructions: "Ruby 프로젝트입니다"
-    timeout: 20
-    prompt: "PR을 리뷰하세요"
+    mode: "tag"
+    direct_prompt: "PR을 리뷰하세요"
+    anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+    custom_instructions: "Ruby 프로젝트입니다"
+    max_turns: "10"
+    model: "claude-sonnet-4-6"
 
-# v1 (GA) — 마이그레이션 후
+# v1.0 (GA) — 마이그레이션 후
 - uses: anthropics/claude-code-action@v1
   with:
+    prompt: "PR을 리뷰하세요"
     anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-    github_token: ${{ secrets.GITHUB_TOKEN }}
-    allowed_tools: "Bash,Read"
-    custom_instructions: "Ruby 프로젝트입니다"
-    timeout_minutes: 20
-    direct_prompt: "PR을 리뷰하세요"
+    claude_args: |
+      --append-system-prompt "Ruby 프로젝트입니다"
+      --max-turns 10
+      --model claude-sonnet-4-6
 ```
 
-> v0 워크플로우가 있다면 `@beta`를 `@v1`로 바꾸는 것만으로는 부족하다. 파라미터 이름을 모두 언더스코어 형식으로 교체해야 한다.
+> v0 워크플로우가 있다면 `@beta`를 `@v1`로 바꾸는 것만으로는 부족하다. (a) `mode` 입력을 제거하고, (b) `direct_prompt`를 `prompt`로 교체하고, (c) `max_turns`·`model`·`custom_instructions` 등을 모두 `claude_args` 안의 CLI 옵션으로 옮긴다.
 {: .prompt-danger }
 
-### 주요 동작 변경: 저장소 자동 체크아웃 제거
+### 자동 모드 감지
 
-v0에서는 액션이 내부적으로 `actions/checkout`을 실행했다. v1에서는 저장소 접근이 필요한 경우 워크플로우에 명시해야 한다.
-
-```yaml
-steps:
-  - uses: actions/checkout@v4     # v1에서는 명시적 추가 필요
-  - uses: anthropics/claude-code-action@v1
-    with:
-      anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-```
-
-### 파라미터 이름 혼용 주의
-
-v1에서 파라미터 이름이 하이픈(`-`)에서 언더스코어(`_`)로 일괄 변경됐다. 예전 이름을 그대로 쓰면 액션이 오류 없이 실행되지만 파라미터가 무시될 수 있다. 마이그레이션 후 반드시 테스트 실행으로 확인한다.
+v1.0에서 `mode` 파라미터가 제거됐다. 워크플로우 트리거(`issue_comment` + `@claude` 멘션 vs `pull_request` + `prompt` 지정)에 따라 *대화형/자동 실행이 자동 결정*된다.[^action-docs]
 
 ---
 
