@@ -198,7 +198,7 @@ GET /v0/servers/{id}
 ```python
 import httpx
 
-REGISTRY_BASE = "https://registry.mcp.so/v0"
+REGISTRY_BASE = "https://registry.modelcontextprotocol.io/v0"
 
 def search_mcp_servers(query: str) -> list[dict]:
     resp = httpx.get(f"{REGISTRY_BASE}/servers", params={"q": query})
@@ -245,13 +245,13 @@ MCP가 걸어온 1년은 "단일 기업의 프로토콜 제안"에서 "업계 �
 
 ### A등급 (본문 직접 인용 출처)
 
-[^registry-intro]: MCP Official Blog, *"Introducing the MCP Registry"*, 2025-09-08. <https://modelcontextprotocol.io/blog/introducing-the-mcp-registry>
+[^registry-intro]: MCP Official Blog, *"Introducing the MCP Registry"*, 2025-09-08. <https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/>
 
-[^one-year]: MCP Official Blog, *"One Year of MCP"*, 2025-11-25. <https://modelcontextprotocol.io/blog/one-year-of-mcp>
+[^one-year]: MCP Official Blog, *"One Year of MCP: November 2025 Spec Release"*, 2025-11-25. <https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/>
 
-[^donating]: Anthropic, *"Donating the Model Context Protocol to a new open-source foundation"*, 2025-12-09. <https://www.anthropic.com/news/donating-mcp>
+[^donating]: Anthropic, *"Donating the Model Context Protocol and establishing the Agentic AI Foundation"*, 2025-12-09. <https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation>
 
-[^registry-api]: MCP Registry API. <https://registry.mcp.so>
+[^registry-api]: MCP Registry. <https://registry.modelcontextprotocol.io>
 
 ### B등급 (방향성 참고용, 본문 직접 인용 없음)
 
