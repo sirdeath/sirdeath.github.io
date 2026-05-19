@@ -247,7 +247,7 @@ def run_release_notes_agent(version: str, from_tag: str = "") -> str:
 
     for iteration in range(max_iterations):
         response = client.messages.create(
-            model="claude-opus-4-5-20251001",
+            model="claude-opus-4-7",
             max_tokens=4096,
             system=SYSTEM_PROMPT,
             tools=tools,
@@ -358,7 +358,7 @@ def safe_bash(command: str) -> str:
     return result.stdout + result.stderr
 ```
 
-이 패턴은 Claude Code의 Bash 도구가 `allowed_commands` 파라미터로 허용 명령을 제한하는 것과 동일한 철학이다.
+이 패턴은 Claude Code가 `Bash(git log *)` 같이 명령별 화이트리스트를 `--allowedTools` 로 제한하는 방식과 동일한 철학이다.
 
 ---
 
@@ -502,7 +502,7 @@ def run_with_subagent(task: str) -> str:
 
 ### 4. Compaction — 컨텍스트 압축
 
-긴 대화 히스토리가 쌓이면 오래된 메시지를 요약으로 교체한다. Claude Code는 컨텍스트가 80% 이상 차면 자동 compaction을 실행한다. SDK에서는 이를 명시적으로 구현해야 한다.
+긴 대화 히스토리가 쌓이면 오래된 메시지를 요약으로 교체한다. Claude Code는 컨텍스트가 차오르면 자동 compaction을 실행한다. SDK에서는 이 동작을 명시적으로 구현해야 한다.
 
 ```python
 def compact_messages(messages: list[dict], keep_last: int = 6) -> list[dict]:
@@ -628,12 +628,12 @@ Claude Agent SDK의 핵심은 루프다. Gather → Act → Verify → Repeat �
 
 ## 참고
 
-[^sdk-announcement]: Anthropic, "Introducing the Claude Agent SDK", Anthropic Engineering Blog, 2025. Claude Code CLI는 이 SDK를 기반으로 빌드됐으며, 동일한 에이전트 루프 인프라를 공유한다.
+[^sdk-announcement]: Anthropic, *"Building agents with the Claude Agent SDK"*, 2025-09-29. <https://claude.com/blog/building-agents-with-the-claude-agent-sdk>. Claude Code는 이 SDK를 기반으로 빌드됐으며, 동일한 에이전트 인프라(컨텍스트 관리·도구 시스템·권한)를 공유한다.
 
-[^agent-loop]: Anthropic, "Building Effective Agents", Anthropic Research Blog. gather context → take action → verify work → repeat 의 4단계 에이전트 루프 정의.
+[^agent-loop]: Anthropic, *"Building agents with the Claude Agent SDK"*, 2025-09-29. <https://claude.com/blog/building-agents-with-the-claude-agent-sdk>. *"Building Your Agent Loop"* 섹션이 gather context → take action → verify work → repeat 4단계 루프를 정의한다.
 
-[^llm-judge]: Anthropic, "Demystifying Evals". LLM-as-Judge 검증 방식의 활용 범위와 한계에 대한 권장 지침 포함.
+[^llm-judge]: Anthropic, *"Building agents with the Claude Agent SDK"*, 2025-09-29. <https://claude.com/blog/building-agents-with-the-claude-agent-sdk>. *"Verify Your Work"* 섹션이 "defining rules", "visual feedback", "LLM as a judge" 세 가지 검증 방법을 제시한다.
 
-[^context-management]: Anthropic, Claude Code 공식 문서 — Context Management 섹션. agentic search, semantic search, subagents, compaction 4가지 전략 기술.
+[^context-management]: Anthropic, *"Building agents with the Claude Agent SDK"*, 2025-09-29. <https://claude.com/blog/building-agents-with-the-claude-agent-sdk>. *"Gather Context"* 항이 agentic search · semantic search · subagents · context compaction 4가지 전략을 설명한다.
 
-[^code-action]: Anthropic, "Claude Code Action for GitHub", GitHub Marketplace. Claude Agent SDK 기반으로 동작하며, `allowed_tools` 파라미터와 에이전트 루프가 이 글의 구현 패턴과 동일한 원리를 사용한다.
+[^code-action]: Anthropic, *Claude Code GitHub Actions* 공식 문서. <https://code.claude.com/docs/en/github-actions>. `anthropics/claude-code-action` v1.0(2025-08-26)은 Claude Agent SDK 위에 구축됐다. 저장소: <https://github.com/anthropics/claude-code-action>.
