@@ -2,7 +2,7 @@
 title: "클라우드·백그라운드 코딩 에이전트 2026 — Claude Code Web · Cursor · Devin · Jules"
 author: sirdeath
 date: 2026-05-30 10:00:00 +0900
-categories: [AI, Workflow]
+categories: [AI-Tooling, Compare]
 tags: [claude-code, cursor, devin, jules, cloud-agent, background-agent, comparison, "2026"]
 math: false
 mermaid: true

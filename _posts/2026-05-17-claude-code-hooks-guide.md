@@ -2,7 +2,7 @@
 title: Claude Code Hooks 완전 가이드 — Lifecycle 이벤트와 자동화·보안 가드
 author: sirdeath
 date: 2026-05-17 23:00:00 +0900
-categories: [Development, AI]
+categories: [Claude-Code, Reference]
 tags: [claude-code, hooks, lifecycle, automation, security, oh-my-claudecode, workflow]
 math: false
 mermaid: true

@@ -2,7 +2,7 @@
 title: AI 에이전트 메모리 시스템 설계 — 단기·장기 메모리와 영속화 패턴
 author: sirdeath
 date: 2026-05-24 22:00:00 +0900
-categories: [AI, Architecture]
+categories: [AI-Agent, Design]
 tags: [ai-agent, memory, long-term-memory, rag, oh-my-claudecode, claude-code, "2026"]
 math: false
 mermaid: true

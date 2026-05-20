@@ -2,7 +2,7 @@
 title: "CLAUDE.md · AGENTS.md 설계 패턴 — 200 라인 원칙과 모듈화"
 author: sirdeath
 date: 2026-05-31 10:00:00 +0900
-categories: [Development, AI]
+categories: [Claude-Code, Reference]
 tags: [claude-code, claude-md, agents-md, agentic-ai, oh-my-claudecode, productivity, design-patterns]
 math: false
 mermaid: true

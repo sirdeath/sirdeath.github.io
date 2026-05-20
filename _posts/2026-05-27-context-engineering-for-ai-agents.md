@@ -2,7 +2,7 @@
 title: AI 에이전트 컨텍스트 엔지니어링 — 메모리·하네스·다중 에이전트 통합 설계
 author: sirdeath
 date: 2026-05-27 10:00:00 +0900
-categories: [AI, Architecture]
+categories: [AI-Agent, Design]
 tags: [context-engineering, ai-agent, memory, harness, managed-agents, claude-code, multi-agent, "2026"]
 math: false
 mermaid: true

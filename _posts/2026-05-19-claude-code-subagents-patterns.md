@@ -2,8 +2,8 @@
 title: "Claude Code 서브에이전트 설계 패턴 — 언제·어떻게 쪼갤 것인가"
 author: sirdeath
 date: 2026-05-19 10:00:00 +0900
-categories: [Development, AI]
-tags: [Claude-Code, AI, Multi-Agent, Subagent, Orchestration, Design-Patterns, Productivity, "2026"]
+categories: [Claude-Code, Reference]
+tags: [claude-code, ai, multi-agent, subagent, orchestration, design-patterns, productivity, "2026"]
 math: false
 mermaid: true
 ---

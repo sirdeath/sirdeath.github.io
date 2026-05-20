@@ -2,7 +2,7 @@
 title: AI 기술부채 회수 전략 — Comprehension Debt 시대의 생존법
 author: sirdeath
 date: 2026-05-23 10:00:00 +0900
-categories: [Development, AI]
+categories: [AI-Agent, Design]
 tags: [tech-debt, comprehension-debt, ai-code-review, claude-code, code-quality, refactoring]
 math: false
 mermaid: true

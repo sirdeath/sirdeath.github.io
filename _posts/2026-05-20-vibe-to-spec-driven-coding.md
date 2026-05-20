@@ -2,7 +2,7 @@
 title: Vibe Coding에서 Spec-Driven Development로 — 2026 실무 전환 가이드
 author: sirdeath
 date: 2026-05-20 22:00:00 +0900
-categories: [AI, Workflow]
+categories: [AI-Industry, News]
 tags: [spec-driven-development, vibe-coding, claude-code, agentic-ai, tdd, "2026"]
 math: false
 mermaid: true

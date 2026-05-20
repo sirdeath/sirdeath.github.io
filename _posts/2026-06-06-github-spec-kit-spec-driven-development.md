@@ -2,7 +2,7 @@
 title: GitHub Spec Kit 실전 가이드 — Spec-Driven Development 도구화
 author: sirdeath
 date: 2026-06-06 10:00:00 +0900
-categories: [Development, AI]
+categories: [AI-Industry, News]
 tags: [spec-driven-development, github-spec-kit, specify-cli, claude-code, agentic-ai, "2026"]
 math: false
 mermaid: true

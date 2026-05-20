@@ -2,8 +2,8 @@
 title: "Claude Agent SDK 실전 빌드 가이드 — 첫 에이전트 만들기"
 author: sirdeath
 date: 2026-06-01 10:00:00 +0900
-categories: [Development, AI]
-tags: [claude-agent-sdk, anthropic, python, AI-Agent, agentic-loop, tool-design, context-management, "2026"]
+categories: [Claude-Code, Workflow]
+tags: [claude-agent-sdk, anthropic, python, ai-agent, agentic-loop, tool-design, context-management, "2026"]
 math: false
 mermaid: true
 description: Claude Agent SDK로 30분 안에 '릴리즈 노트 작성기' 에이전트를 만든다. gather context → take action → verify work → repeat 루프, Python 보일러플레이트, 도구 설계 원칙, 컨텍스트 관리 4종 세트를 단계별로 설명한다.

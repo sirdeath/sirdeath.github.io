@@ -2,7 +2,7 @@
 title: "Claude Code Skills 시스템 2026 — Custom Commands 합병과 context fork 패턴"
 author: sirdeath
 date: 2026-06-04 10:00:00 +0900
-categories: [Development, AI]
+categories: [Claude-Code, Reference]
 tags: [claude-code, skills, custom-commands, context-fork, frontmatter, "2026"]
 math: false
 mermaid: true

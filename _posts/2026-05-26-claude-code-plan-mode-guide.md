@@ -2,7 +2,7 @@
 title: Claude Code Plan Mode 실전 활용 — ExitPlanMode와 승인 게이트
 author: sirdeath
 date: 2026-05-26 10:00:00 +0900
-categories: [Development, AI]
+categories: [Claude-Code, Reference]
 tags: [claude-code, plan-mode, exit-plan-mode, agentic-ai, oh-my-claudecode, productivity]
 math: false
 mermaid: true

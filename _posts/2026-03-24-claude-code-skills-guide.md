@@ -2,8 +2,8 @@
 title: Claude Code 스킬 작성 완전 가이드 - AI 워크플로우 자동화의 핵심
 author: sirdeath
 date: 2026-03-24 23:58:00 +0900
-categories: [Development, AI]
-tags: [Claude, AI, Automation, Workflow, Skills, oh-my-claudecode, Productivity]
+categories: [Claude-Code, Reference]
+tags: [claude, ai, automation, workflow, skills, oh-my-claudecode, productivity]
 math: false
 mermaid: true
 ---

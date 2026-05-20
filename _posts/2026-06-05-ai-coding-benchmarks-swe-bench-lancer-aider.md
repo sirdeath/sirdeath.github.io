@@ -2,7 +2,7 @@
 title: AI 코딩 벤치마크 가이드 — SWE-bench·SWE-Lancer·Aider 리더보드 2026
 author: sirdeath
 date: 2026-06-05 10:00:00 +0900
-categories: [AI, Development]
+categories: [AI-Industry, News]
 tags: [swe-bench, swe-lancer, aider, benchmark, ai-coding, evaluation, leaderboard, "2026"]
 math: false
 mermaid: true

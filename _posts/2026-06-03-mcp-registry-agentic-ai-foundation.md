@@ -2,8 +2,8 @@
 title: "MCP Registry & Agentic AI Foundation — 도구 표준화의 1년"
 author: sirdeath
 date: 2026-06-03 10:00:00 +0900
-categories: [Development, AI]
-tags: [MCP, AI, Agentic-AI, Claude, Protocol, Registry, Open-Source, Linux-Foundation, "2025"]
+categories: [AI-Industry, News]
+tags: [mcp, ai, agentic-ai, claude, protocol, registry, open-source, linux-foundation, "2025"]
 math: false
 mermaid: true
 description: MCP Registry 프리뷰(2025-09)와 Anthropic의 MCP 기증(2025-12, Linux Foundation 산하 Agentic AI Foundation)으로 변화한 생태계 구조 — 서브레지스트리·중재·거버넌스를 중심으로 정리한다.

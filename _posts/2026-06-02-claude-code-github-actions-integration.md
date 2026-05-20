@@ -2,7 +2,7 @@
 title: "Claude Code GitHub Actions 통합 완전 가이드 — @claude PR 자동화"
 author: sirdeath
 date: 2026-06-02 10:00:00 +0900
-categories: [Development, AI]
+categories: [Claude-Code, Workflow]
 tags: [claude-code, github-actions, automation, pr-review, anthropic, ci-cd, cost-optimization]
 math: false
 mermaid: true

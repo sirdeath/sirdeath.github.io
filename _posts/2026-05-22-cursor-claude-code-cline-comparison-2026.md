@@ -2,7 +2,7 @@
 title: "Cursor vs Claude Code vs Cline 실전 비교 2026 — 워크플로우 철학으로 보는 선택"
 author: sirdeath
 date: 2026-05-22 10:00:00 +0900
-categories: [AI, Workflow]
+categories: [AI-Tooling, Compare]
 tags: [cursor, claude-code, cline, ai-coding, comparison, workflow, byok, "2026"]
 math: false
 mermaid: true

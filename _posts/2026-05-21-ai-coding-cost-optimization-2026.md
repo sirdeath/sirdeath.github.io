@@ -2,7 +2,7 @@
 title: AI 코딩 도구 비용 최적화 전략 2026 — 모델 라우팅·캐시·배치
 author: sirdeath
 date: 2026-05-21 10:00:00 +0900
-categories: [AI, Development]
+categories: [AI-Tooling, Compare]
 tags: [claude-api, cost-optimization, model-routing, prompt-cache, batch-api, "2026"]
 math: false
 mermaid: true

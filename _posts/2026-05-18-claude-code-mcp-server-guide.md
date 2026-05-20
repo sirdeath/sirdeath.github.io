@@ -2,8 +2,8 @@
 title: Claude Code MCP 서버 구축 완전 가이드 - 외부 도구 통합과 보안
 author: sirdeath
 date: 2026-05-18 10:00:00 +0900
-categories: [Development, AI]
-tags: [Claude, MCP, AI, Integration, Security, oh-my-claudecode, Productivity]
+categories: [Claude-Code, Reference]
+tags: [claude, mcp, ai, integration, security, oh-my-claudecode, productivity]
 math: false
 mermaid: true
 description: MCP(Model Context Protocol) 서버를 직접 구축하고 Claude Code에 통합하는 실전 가이드. Host/Client/Server 3계층 아키텍처, stdio/SSE/HTTP 전송 비교, 보안 가드, 디버깅까지 운용 관점으로 정리했습니다.

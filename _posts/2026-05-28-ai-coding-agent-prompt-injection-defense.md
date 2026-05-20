@@ -2,7 +2,7 @@
 title: AI 코딩 에이전트 보안 — Prompt Injection 방어와 도구 권한 가드레일
 author: sirdeath
 date: 2026-05-28 10:00:00 +0900
-categories: [Development, AI]
+categories: [AI-Agent, Design]
 tags: [security, prompt-injection, claude-code, ai-agent, mcp, guardrails, tool-permissions, "2026"]
 math: false
 mermaid: true

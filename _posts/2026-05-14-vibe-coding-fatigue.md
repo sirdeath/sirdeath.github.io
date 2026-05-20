@@ -2,7 +2,7 @@
 title: 바이브 코딩 피로(Vibe Coding Fatigue) — AI 개발자의 번아웃을 명명하다
 author: sirdeath
 date: 2026-05-14 22:00:00 +0900
-categories: [AI, Workflow]
+categories: [AI-Industry, News]
 tags: [vibe-coding, agentic-fatigue, ai-brain-fry, claude-code, burnout, productivity]
 math: false
 mermaid: true

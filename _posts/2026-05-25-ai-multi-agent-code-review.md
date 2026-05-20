@@ -2,8 +2,8 @@
 title: AI 코드 리뷰 자동화 — 다중 에이전트 리뷰 패턴과 휴먼 게이트
 author: sirdeath
 date: 2026-05-25 10:00:00 +0900
-categories: [Development, AI]
-tags: [AI, Code-Review, Multi-Agent, Security, Claude-Code, Automation, Workflow, "2026"]
+categories: [AI-Agent, Design]
+tags: [ai, code-review, multi-agent, security, claude-code, automation, workflow, "2026"]
 math: false
 mermaid: true
 description: PR 한 건을 보안·성능·스타일·테스트 전문 에이전트로 병렬 검수하는 패턴과, AI 리뷰를 안전하게 운영하기 위한 휴먼 게이트 설계 방법을 소개한다.
