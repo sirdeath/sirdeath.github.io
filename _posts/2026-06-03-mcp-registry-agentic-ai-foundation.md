@@ -142,16 +142,49 @@ Sub-registry는 Registry 아키텍처에서 중요한 설계 선택이다. 모�
 - **분산 신뢰**: 각 sub-registry가 자체 기준으로 서버를 검증하고, 중앙은 sub-registry 자체를 검증하는 계층 구조가 된다.
 - **네임스페이스**: 같은 이름의 서버가 다른 sub-registry에 존재할 수 있다.
 
-### 중재(Moderation) 구조
+### 신뢰 모델 — 사전 네임스페이스 증명 + 사후 community moderation
 
-Registry에서 중재는 두 층위에서 이루어진다.
+Registry의 anti-impersonation 모델은 **사전 네임스페이스 소유권 증명(1차 방어선)** + *사후 community moderation*(보조) 두 계층으로 구성된다. 1차 방어선은 npm/PyPI 식의 사후-제거 모델이 아니라 **Go 모듈 프록시의 vanity import path 계열**에 가깝다 — *publish 시점*에 소유권을 강제한다.[^registry-repo]
 
-| 층위 | 대상 | 책임 주체 |
-|------|------|-----------|
-| 중앙 Registry | Sub-registry 등록 검증 | AAIF / Registry 운영팀 |
-| Sub-registry | 개별 MCP 서버 등록 검증 | Sub-registry 운영자 |
+#### 1차 방어선 — publish 시 소유권 증명
 
-중앙 Registry는 sub-registry 자체의 신뢰성을 평가하고, sub-registry는 자신이 관리하는 서버의 메타데이터·발행자·동작 방식을 검증하는 구조다. 이 분산 중재 모델은 단일 조직이 모든 서버를 직접 검토하는 부담을 줄인다.
+공식 `modelcontextprotocol/registry` README가 명시한 인증 메커니즘 4종:[^registry-repo]
+
+- **GitHub OAuth** — 사용자 로그인 기반 (publish 본인 인증)
+- **GitHub OIDC** — GitHub Actions에서 자동 publish 시 토큰 기반
+- **DNS verification** — 도메인 소유권 (TXT 레코드 challenge)
+- **HTTP verification** — 도메인 소유권 (HTTP challenge)
+
+네임스페이스 형식별 검증 흐름:
+
+| 네임스페이스 형식 | 검증 방식 | 예시 |
+|---|---|---|
+| `io.github.<user>/<server>` | publish 시 `<user>` 계정/조직 GitHub OAuth 로그인 + push 권한 증명 | `io.github.domdomegg/my-cool-mcp` 발행 시 `domdomegg`로 로그인 필요 |
+| 도메인 네임스페이스 (`me.adamjones/<server>` 등) | DNS TXT 또는 HTTP challenge로 도메인 소유권 증명 | `me.adamjones/my-cool-mcp` 발행 시 `adamjones.me` 소유 증명 |
+
+> 제3자 계정·도메인을 도용해 publish 하려 해도 OAuth/DNS 단계에서 자동 차단된다. 이는 본 블로그 [AI 코딩 에이전트 프롬프트 인젝션 방어](/posts/ai-coding-agent-prompt-injection-defense/)에서 다룬 *공급망 신뢰 경계* 논의와 직결된다.
+{: .prompt-info }
+
+#### 2차 방어선 — 사후 community moderation
+
+1차 방어선을 통과한 후에도 *서버 동작이 정책 위반*이거나 *권한은 통과했지만 brand confusion이 발생*하는 경우를 위해 사후 중재 메커니즘이 존재한다. 신고 → 메인테이너 검토 → 제거 흐름이며, 이는 *1차 방어선의 보완*이지 *유일한 방어*가 아니다.
+
+#### Sub-registry의 신뢰 위임 — 남은 빈칸
+
+sub-registry가 public Registry로부터 패키지를 미러링할 때 두 가지 선택지가 있다:
+
+1. **위임 신뢰** — 원본 Registry의 네임스페이스 검증 결과를 그대로 신뢰
+2. **자체 재검증** — sub-registry 자체 정책으로 다시 검증
+
+2026-05 현재 OpenAPI 스펙은 이 부분을 *명시적으로 정의하지 않은 빈칸*이다. 엔터프라이즈 sub-registry 운영자는 *어느 모델을 채택할지*를 자체 결정해야 하며, 이는 *Prompt Injection 글*의 신뢰 경계 논의와 같은 영역이다.
+
+#### 양 계층 정리
+
+| 층위 | 대상 | 시점 | 책임 주체 |
+|------|------|------|---------|
+| 1차 — publish 게이트 | 네임스페이스 소유권 증명 | 사전 (publish 시점) | Registry 자체 (자동) |
+| 2차 — community moderation | 동작·정책 위반 | 사후 | 메인테이너 + 커뮤니티 |
+| 3차 — sub-registry 재검증 | 미러링된 패키지의 자체 정책 | 미러링 시점 | Sub-registry 운영자 (선택) |
 
 ### 거버넌스 변화
 
@@ -252,6 +285,8 @@ MCP가 걸어온 1년은 "단일 기업의 프로토콜 제안"에서 "업계 �
 [^donating]: Anthropic, *"Donating the Model Context Protocol and establishing the Agentic AI Foundation"*, 2025-12-09. <https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation>
 
 [^registry-api]: MCP Registry. <https://registry.modelcontextprotocol.io>
+
+[^registry-repo]: `modelcontextprotocol/registry` 공식 저장소. <https://github.com/modelcontextprotocol/registry>. 인증 방식(GitHub OAuth·OIDC·DNS·HTTP) 및 네임스페이스 형식(`io.github.<user>/<server>`, 도메인 네임스페이스) 명세 출처. 2026-05-20 ALEF 봇 댓글이 본 글 §4의 사후-중재 위주 서술을 보강하도록 지적한 사실 검증 출처(이슈 #113 참조).
 
 ### B등급 (방향성 참고용, 본문 직접 인용 없음)
 
