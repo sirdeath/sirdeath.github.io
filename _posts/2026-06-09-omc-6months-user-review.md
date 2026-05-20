@@ -11,7 +11,7 @@ description: "OMC(oh-my-claudecode) v4.x를 Jekyll 콘텐츠 파이프라인에 
 
 ## 이 글의 범위
 
-이 글은 **Jekyll 정적 블로그 콘텐츠 파이프라인**을 운용하는 단일 사용자 관점에서 oh-my-claudecode(OMC) v4.x를 6개월간 사용한 경험을 정리한다.[^omc] 코드베이스 규모나 팀 구조가 다른 환경에서는 결론이 달라질 수 있다.
+이 글은 **Jekyll 정적 블로그 콘텐츠 파이프라인**을 운용하는 단일 사용자 관점에서 oh-my-claudecode(OMC) v4.x를 6개월간 사용한 경험을 정리한다.[^omc-repo][^omc-site] 코드베이스 규모나 팀 구조가 다른 환경에서는 결론이 달라질 수 있다.
 
 이 블로그의 파이프라인은 다음과 같다: GitHub Issues에 포스트 명세 작성 → AQ(AI-Quartermaster) 봇이 이슈를 읽고 Phase를 생성 → Claude Code + OMC가 worktree에서 포스트를 작성 → PR로 머지. 비교적 **반복성이 높고 파일 수가 적은** 워크플로우다.
 
@@ -22,7 +22,7 @@ description: "OMC(oh-my-claudecode) v4.x를 Jekyll 콘텐츠 파이프라인에 
 
 ## 1. OMC란 무엇인가 — v4.x 아키텍처 개요
 
-oh-my-claudecode는 Claude Code 위에 올라가는 **멀티에이전트 오케스트레이션 레이어**다.[^omc] Claude Code가 제공하는 기본 에이전트 기능(Agent 도구, Skills, Hooks)을 그대로 쓰되, 다음 세 가지를 추가로 제공한다.
+oh-my-claudecode는 Claude Code 위에 올라가는 **멀티에이전트 오케스트레이션 레이어**다.[^omc-repo] Claude Code가 제공하는 기본 에이전트 기능(Agent 도구, Skills, Hooks)을 그대로 쓰되, 다음 세 가지를 추가로 제공한다.
 
 1. **Tier-0 워크플로우** — `autopilot`, `ralph`, `ultrawork`, `team`, `ralplan` 등 사전 정의된 고수준 실행 모드
 2. **트리거 키워드 매핑** — "ralph", "ulw", "autopilot" 등의 자연어 키워드를 자동으로 해당 스킬로 라우팅
@@ -112,7 +112,7 @@ OMC의 훅이 `PreToolUse`, `PostToolUse` 등 다양한 시점에 메시지를 �
 > vanilla Claude Code도 Skills, Hooks, CLAUDE.md를 모두 지원한다. OMC 없이도 상당한 자동화가 가능하다. [Claude Code Skills 시스템 2026](/posts/claude-code-skills-system-2026/) 포스트에서 vanilla Skills의 `context: fork`나 `disable-model-invocation` 같은 필드만으로도 많은 시나리오를 커버할 수 있음을 확인했다.
 {: .prompt-tip }
 
-vanilla에서 먼저 시도할 수 있는 자동화 기법은 [Claude Code Hooks 완전 가이드](/posts/claude-code-hooks-guide/)와 [Claude Code MCP 서버 가이드](/posts/claude-code-mcp-server-guide/)에 정리해뒀다. OMC를 고려하기 전에 이 두 레이어를 먼저 활용해보길 권한다.[^vanilla]
+vanilla에서 먼저 시도할 수 있는 자동화 기법은 [Claude Code Hooks 완전 가이드](/posts/claude-code-hooks-guide/)와 [Claude Code MCP 서버 가이드](/posts/claude-code-mcp-server-guide/)에 정리해뒀다. OMC를 고려하기 전에 이 두 레이어를 먼저 활용해보길 권한다.[^skills-doc]
 
 ---
 
@@ -144,7 +144,7 @@ vanilla Claude Code에서 병렬 에이전트를 실행하려면 `Agent` 도구�
 
 ## 6. v4.14.0 — ultragoal 기능 예고
 
-현재 OMC 최신 배포 버전은 v4.13.6이며, v4.14.0이 준비 중이다.[^v414] v4.14.0에서 주목하는 기능은 **ultragoal** — 장기 목표를 정의하고 세션이 끊겨도 목표를 향한 진행 상태를 유지하는 워크플로우다.
+현재 OMC 최신 배포 버전은 v4.13.6이며, v4.14.0이 준비 중이다.[^omc-releases] v4.14.0에서 주목하는 기능은 **ultragoal** — 장기 목표를 정의하고 세션이 끊겨도 목표를 향한 진행 상태를 유지하는 워크플로우다.
 
 현재 ralph/autopilot는 **단일 세션** 내에서 루프를 유지한다. 세션이 컴팩션되거나 새 세션으로 시작하면 루프가 초기화된다. ultragoal은 `.omc/state/`에 목표 상태를 저장하여 **세션 간 목표 연속성**을 제공할 것으로 예상된다.
 
@@ -220,10 +220,13 @@ flowchart TD
 
 ## 참고
 
-[^omc]: oh-my-claudecode(OMC) 플러그인. 이 글의 스킬 목록·Tier-0 워크플로우·v4.x 기능은 OMC의 CLAUDE.md와 skills/ 디렉토리를 1차 자료로 한다. 버전 정보는 세션 시작 시 표시되는 시스템 메시지 기준.
-[^v414]: OMC v4.14.0 업데이트 알림은 세션 시작 시 표시된 버전 메시지(v4.13.6 → v4.14.0 available) 기준. ultragoal 기능 명세는 배포 전이므로 실제 동작과 다를 수 있다.
-[^vanilla]: Anthropic, *"Claude Code 공식 문서"*. <https://code.claude.com/docs>. vanilla Claude Code의 Skills·Hooks·Agent 도구 명세는 이 문서를 1차 자료로 한다.
-[^aqm]: 이 블로그의 AQ(AI-Quartermaster) 파이프라인 구조 — GitHub Issues → Phase 분해 → worktree 실행 → PR 머지. 파이프라인 설계 배경은 [AI Quartermaster 소개 글](/posts/ai-quartermaster/) 참조.
+[^omc-repo]: Yeachan Heo, *oh-my-claudecode* GitHub 저장소. <https://github.com/Yeachan-Heo/oh-my-claudecode>. *"Teams-first Multi-agent orchestration for Claude Code"* 자기 정의.
+
+[^omc-releases]: oh-my-claudecode 릴리스 페이지. <https://github.com/Yeachan-Heo/oh-my-claudecode/releases>. v4.14.0(2026)의 *Durable Multi-Goal Workflow `omc ultragoal`* 도입 등.
+
+[^omc-site]: oh-my-claudecode 공식 사이트. <https://ohmyclaudecode.com/>. *"Ship 3× Faster with a Team of AI Agents"* 슬로건.
+
+[^skills-doc]: Anthropic, *"Extend Claude with skills"* 공식 문서. <https://code.claude.com/docs/en/skills>. vanilla Claude Code Skills 시스템 명세 — OMC 추가 레이어와 *역할 분리* 기준.
 
 ### 관련 포스트
 
