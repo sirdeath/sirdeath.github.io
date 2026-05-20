@@ -83,7 +83,7 @@ timeline
 
 ## 글 3 — Equipping agents for the real world with Agent Skills (2025-10-16)
 
-> "Skills extend Claude's capabilities by packaging your expertise into composable resources for Claude, transforming general-purpose agents into specialized agents that fit your needs."[^agent-skills]
+> "This led us to create Agent Skills: organized folders of instructions, scripts, and resources that agents can discover and load dynamically to perform better at specific tasks."[^agent-skills]
 
 ### 한국어 요약
 
@@ -139,7 +139,7 @@ timeline
 
 ## 글 7 — Effective harnesses for long-running agents (2025-11-26)
 
-> "Agents need a way to bridge the gap between coding sessions."[^harnesses]
+> "Because context windows are limited, and because most complex projects cannot be completed within a single window, agents need a way to bridge the gap between coding sessions."[^harnesses]
 
 ### 한국어 요약
 
