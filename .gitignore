@@ -23,7 +23,9 @@ _sass/vendors
 assets/js/dist
 
 # AI Tools
-.claude/
+.claude/*
+!.claude/skills/
+!.claude/skills/**
 CLAUDE.md
 AGENTS.md
 .codex/
