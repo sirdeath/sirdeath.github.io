@@ -84,7 +84,7 @@ flowchart TD
 
 ## Augmented LLM — 기반 빌딩블록
 
-5가지 패턴을 이해하기 전에 공통 빌딩블록을 파악해야 한다. 원문은 이를 **Augmented LLM**이라 부른다.[^context]
+5가지 패턴을 이해하기 전에 공통 빌딩블록을 파악해야 한다. 원문은 이를 **Augmented LLM**이라 부른다.[^bea]
 
 기본 LLM에 세 가지 능력을 더한 것이다:
 1. **Retrieval** — 관련 정보를 외부에서 가져오는 능력 (RAG 포함)
@@ -237,7 +237,7 @@ def routing_handler(user_query: str) -> str:
 
 ### 패턴 4: Orchestrator-Workers — 동적 위임
 
-오케스트레이터 LLM이 큰 그림을 보며 서브태스크를 워커 LLM에 위임한다. 오케스트레이터는 워커 결과를 통합해 최종 출력을 만든다.[^harnesses]
+오케스트레이터 LLM이 큰 그림을 보며 서브태스크를 워커 LLM에 위임한다. 오케스트레이터는 워커 결과를 통합해 최종 출력을 만든다.[^bea]
 
 워크플로우와 에이전트의 경계에 있는 패턴이다. 오케스트레이터가 사전에 정의된 워커만 사용하면 워크플로우, 동적으로 워커 조합을 결정하면 에이전트에 가깝다.
 
@@ -269,7 +269,7 @@ def routing_handler(user_query: str) -> str:
 
 역으로, 단계가 명확하고 예측 가능한 작업에는 워크플로우가 더 적합하다. 원문의 핵심 권고는 이것이다:
 
-> "Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step systems only when simpler solutions fall short."[^bea]
+> "Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short."[^bea]
 
 에이전트를 기본값으로 삼지 말라는 의미다. 단순한 프롬프트로 시작하고, 포괄적인 평가로 최적화하고, 더 단순한 해법이 부족할 때에만 다단계 시스템을 추가하라.
 
@@ -298,7 +298,7 @@ def routing_handler(user_query: str) -> str:
 
 > "One rule of thumb is to think about how much effort goes into human-computer interfaces and plan to invest just as much effort in creating good agent-computer interfaces."[^bea]
 
-사람이 쓰는 UI 설계에 드는 노력만큼 에이전트가 쓰는 도구(ACI)에도 투자하라는 원칙이다.[^agent-skills]
+사람이 쓰는 UI 설계에 드는 노력만큼 에이전트가 쓰는 도구(ACI)에도 투자하라는 원칙이다.[^bea]
 
 HCI(Human-Computer Interface)를 의도적으로 패러프레이징한 표현이다. 사람이 UI에서 혼란스러워하는 것처럼, 에이전트도 잘못 설계된 도구에서 혼란스러워한다.
 
@@ -360,11 +360,14 @@ ACI는 HCI(Human-Computer Interface)를 의도적으로 패러프레이징한 �
 **Claude Agent SDK 공개 (2025년)**
 Anthropic이 이 글에서 설명한 에이전트 패턴을 직접 구현한 SDK를 공개했다. Claude Code 자체가 이 SDK로 빌드됐다. 이 글의 개념이 실제 제품 아키텍처로 구체화된 것이다. "workflows vs agents" 구분이 SDK의 설계에도 반영되어 있다.
 
-**MCP (Model Context Protocol) 확산**
-도구 인터페이스 표준화 문제, 즉 이 글의 ACI 원칙이 왜 중요한지를 실감하게 만드는 변화다. MCP는 에이전트가 다양한 외부 도구를 일관된 방식으로 다룰 수 있도록 하는 프로토콜로 자리 잡았다. ACI 설계에 투자하라는 원칙이 표준 사양으로 이어진 형태다.
+**MCP (Model Context Protocol) 확산 + Agent Skills 표준화**
+도구 인터페이스 표준화 문제, 즉 이 글의 ACI 원칙이 왜 중요한지를 실감하게 만드는 변화다. MCP는 에이전트가 다양한 외부 도구를 일관된 방식으로 다룰 수 있도록 하는 프로토콜로 자리 잡았고, 2025-10에는 *Agent Skills* 가 별도 표준으로 등장해 ACI 설계에 투자하라는 원칙이 *재사용 가능한 절차적 지식 패키지*로 진화했다.[^agent-skills]
 
-**"Orchestrator-Workers" 패턴의 대중화**
-2025년 들어 복잡한 코딩 작업, 리서치 자동화, 문서 생성 에이전트 대부분이 이 패턴을 기반으로 한다. 이 글이 제시한 분류가 실제 아키텍처 선택의 기준이 됐다.
+**"Orchestrator-Workers" 패턴의 대중화 + Long-running Harness 시리즈**
+2025년 들어 복잡한 코딩 작업, 리서치 자동화, 문서 생성 에이전트 대부분이 이 패턴을 기반으로 한다. Anthropic 자체도 *Effective harnesses for long-running agents*[^harnesses] 같은 후속 글로 *시간적 확장*까지 다뤘다. 이 글이 제시한 분류가 실제 아키텍처 선택의 기준이 됐다.
+
+**Context Engineering 시리즈로의 확장**
+BEA의 컨텍스트 관리 논의는 *Effective context engineering for AI agents*[^context] 같은 별도 시리즈로 이어졌다 — *Augmented LLM*의 retrieval·tools·memory 빌딩블록을 시간 축으로 펼친 후속편이다.
 
 **에이전트 신중론의 재확인**
 원문의 "simpler solutions first" 원칙은 1년이 지나도 유효하다. 복잡한 에이전트를 배포한 팀들이 디버깅과 비용 문제를 겪으며 단순화로 돌아오는 패턴이 반복됐다. "가장 성공한 구현은 복잡한 프레임워크를 쓰지 않았다"는 원문 관찰이 커뮤니티에서 거듭 확인됐다.
@@ -383,8 +386,8 @@ Anthropic이 이 글에서 설명한 에이전트 패턴을 직접 구현한 SDK
 
 [^bea]: Anthropic, *"Building Effective Agents"*, 2024-12-19. <https://www.anthropic.com/engineering/building-effective-agents>. 워크플로우·에이전트 구분, 5가지 패턴, 3대 원칙, 프레임워크 권고를 포함한 에이전트 설계 기준 문서.
 
-[^context]: 같은 글, *"Augmented LLM"* 섹션. Retrieval·Tools·Memory 세 가지 능력 확장이 워크플로우와 에이전트 모두의 공통 빌딩블록임을 설명한다.
+[^context]: Anthropic Engineering, *"Effective context engineering for AI agents"*, 2025-09-29. <https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents>. BEA *Augmented LLM* 빌딩블록의 시간 축 확장 후속편.
 
-[^harnesses]: 같은 글, *"Orchestrator-Workers"* 패턴 설명. 오케스트레이터가 실행 중에 서브태스크 구성을 동적으로 결정하며, 이 점에서 사전 정의된 워크플로우와 구분된다.
+[^harnesses]: Anthropic Engineering, *"Effective harnesses for long-running agents"*, 2025-11-26. <https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents>. BEA *Orchestrator-Workers* 패턴의 장기 실행 시나리오 확장.
 
-[^agent-skills]: 같은 글, *"Agent-Computer Interface"* 섹션. 도구 이름·설명·스키마 품질이 에이전트 성능에 직접 영향을 준다고 설명하며, HCI와의 유추로 ACI의 중요성을 강조한다.
+[^agent-skills]: Anthropic Engineering, *"Equipping agents for the real world with Agent Skills"*, 2025-10-16. <https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills>. BEA *Agent-Computer Interface* 원칙의 *재사용 가능한 절차적 지식 패키지* 표준화.
