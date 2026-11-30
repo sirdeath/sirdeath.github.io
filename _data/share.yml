@@ -6,6 +6,10 @@ platforms:
     icon: "fa-brands fa-square-x-twitter"
     link: "https://twitter.com/intent/tweet?text=TITLE&url=URL"
 
+  - type: Threads
+    icon: "fa-brands fa-threads"
+    link: "https://www.threads.net/intent/post?text=URL"  # 제목은 넣지 않는다 — 테마가 & 를 인코딩하지 않아 제목에 & 가 있으면 URL 이 잘린다
+
   - type: Facebook
     icon: "fab fa-facebook-square"
     link: "https://www.facebook.com/sharer/sharer.php?title=TITLE&u=URL"
