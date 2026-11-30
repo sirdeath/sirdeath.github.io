@@ -4,6 +4,7 @@ author: sirdeath
 date: 2026-03-24 23:59:00 +0900
 categories: [Claude-Code, Reference]
 tags: [claude, ai, skills, tips, best-practices, workflow, automation, productivity]
+description: Claude Code 스킬의 이름·트리거 설정, 모델 선택, 단계별 구조화, 파이프라인 연결 같은 작성 팁을 24개 항목으로 모았다. 자주 겪는 문제와 보안, 성과 측정도 다룬다.
 math: false
 mermaid: true
 ---

@@ -4,6 +4,7 @@ author: sirdeath
 date: 2026-03-25 00:00:00 +0900
 categories: [AI-Tooling, Compare]
 tags: [claude-code, openai-codex, ai-agents, development-tools, methodology, comparison, best-practices, workflow]
+description: Claude Code와 OpenAI Codex의 설계 철학, 실행 환경, 오케스트레이션, 토큰 효율을 비교했다. 사용 사례별 선택 기준과 하이브리드 전략, 보안 고려사항을 정리했다.
 math: false
 mermaid: true
 ---

@@ -4,6 +4,7 @@ author: sirdeath
 date: 2026-03-22 23:55:00 +0900
 categories: [Meta, AQ]
 tags: [ai, automation, workflow, development, productivity, claude]
+description: AI 기반 개발 워크플로우 자동화 도구 AI Quartermaster의 주요 기능과 설치·설정, aqm 명령어 흐름을 소개한다. 새 기능 개발 시나리오 예시도 담았다.
 math: false
 mermaid: true
 ---
