@@ -1,0 +1,4 @@
+<!-- Chirpy head 의 커스텀 메타 자리(gem 파일 override). jekyll-seo-tag 가 다루지 않는 검색엔진 인증 메타를 둔다. -->
+{% if site.webmaster_verifications.naver %}
+  <meta name="naver-site-verification" content="{{ site.webmaster_verifications.naver | escape_once }}">
+{% endif %}

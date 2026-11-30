@@ -6,7 +6,7 @@ theme: jekyll-theme-chirpy
 # The language of the webpage › http://www.lingoes.net/en/translator/langcode.htm
 # If it has the same name as one of the files in folder `_data/locales`, the layout language will also be changed,
 # otherwise, the layout language will use the default value of 'en'.
-lang: en
+lang: ko-KR
 
 # Change to your timezone › https://zones.arilyn.cc
 timezone: Asia/Seoul
@@ -43,12 +43,16 @@ social:
 
 # Site Verification Settings
 webmaster_verifications:
+  # BW-38: Search Console 「HTML 태그」의 content 값만 넣는다(태그 전체 아님). 인증 뒤에도 지우지 않는다.
   google: # fill in your Google verification code
+  # BW-38: (선택) Bing Webmaster msvalidate.01 content 값. 네이버는 _includes/metadata-hook.html 에 있다.
   bing: # fill in your Bing verification code
   alexa: # fill in your Alexa verification code
   yandex: # fill in your Yandex verification code
   baidu: # fill in your Baidu verification code
   facebook: # fill in your Facebook verification code
+  # BW-38: 네이버 서치어드바이저 「HTML 태그」 content 값. jekyll-seo-tag 가 모르는 키라 _includes/metadata-hook.html 이 출력한다.
+  naver: # fill in your Naver Search Advisor verification code
 
 # ↑ --------------------------
 # The end of `jekyll-seo-tag` settings
@@ -58,6 +62,7 @@ analytics:
   google:
     id: # fill in your Google Analytics ID
   goatcounter:
+    # BW-38: GoatCounter 코드(예: sirdeath → https://sirdeath.goatcounter.com). production 빌드에서만 스크립트가 들어간다.
     id: # fill in your GoatCounter ID
   umami:
     id: # fill in your Umami ID
@@ -72,6 +77,8 @@ analytics:
 
 # Page views settings
 pageviews:
+  # BW-38: 글마다 조회수 표시. goatcounter.id 를 넣은 뒤 goatcounter 로 켠다.
+  #        GoatCounter 설정 「Allow adding visitor counts on your website」 체크 필요.
   provider: # now only supports 'goatcounter'
 
 # Prefer color scheme setting.
@@ -92,10 +99,12 @@ theme_mode: # [light | dark]
 # will be added to all media resources (site avatar, posts' images, audio and video files) paths starting with '/'
 #
 # e.g. 'https://cdn.com'
-cdn: "https://i.ibb.co/FxBvQdR"
+# BW-38: cdn 비움 — 값이 있으면 '/' 로 시작하는 모든 미디어 경로(글 이미지·OG 이미지) 앞에 붙어 레포 안 이미지가 깨진다.
+#        아바타는 외부 호스트(i.ibb.co) 대신 레포에 자체 호스팅한다(assets/img/avatar.png).
+cdn:
 
 # the avatar on sidebar, support local or CORS resources
-avatar: /Swain-Decrepify.png
+avatar: /assets/img/avatar.png
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.
