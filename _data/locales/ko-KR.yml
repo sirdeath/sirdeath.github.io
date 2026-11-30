@@ -1,0 +1,11 @@
+# 테마(jekyll-theme-chirpy) ko-KR 로케일 중 바꿀 키만 둔다 — 나머지는 테마 값이 깊은 병합으로 그대로 쓰인다.
+# 테마 업그레이드 뒤에도 키 이름이 같은지 확인한다(_data/locales/ko-KR.yml in the gem).
+
+# 푸터 크레딧(영어 문장 → 한국어)
+meta: ":PLATFORM · :THEME 테마로 만들었습니다"
+
+post:
+  written_by: 작성자
+  read_time:
+    # 테마는 단어가 2개 이상인 prompt 앞에 공백을 넣지 않는다 → "21 분읽는 시간". 앞 공백을 값에 담는다.
+    prompt: " 읽는 시간"
