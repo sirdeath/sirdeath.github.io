@@ -2,8 +2,8 @@
 title: "클라우드·백그라운드 코딩 에이전트 2026 — Claude Code Web · Cursor · Devin · Jules"
 author: sirdeath
 date: 2026-05-30 10:00:00 +0900
-categories: [AI-Tooling, Compare]
-tags: [claude-code, cursor, devin, jules, cloud-agent, background-agent, comparison, "2026"]
+categories: ["도구 비교"]
+tags: [claude-code, cursor, comparison]
 math: false
 mermaid: true
 description: 2026년 5월 시점에서 클라우드·백그라운드 코딩 에이전트 4종(Claude Code Web, Cursor Background Agents, Cognition Devin, Google Jules)을 워크플로우 철학·자율성·과금 관점으로 비교한다. 어떤 팀이 무엇을 선택해야 하는지 기준을 제시한다.

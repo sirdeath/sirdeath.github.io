@@ -2,8 +2,8 @@
 title: GitHub Spec Kit 실전 가이드 — Spec-Driven Development 도구화
 author: sirdeath
 date: 2026-06-06 10:00:00 +0900
-categories: [AI-Industry, News]
-tags: [spec-driven-development, github-spec-kit, specify-cli, claude-code, agentic-ai, "2026"]
+categories: ["업계 동향"]
+tags: [spec-driven-development, claude-code, ai-agent]
 math: false
 mermaid: true
 description: Vibe→Spec 철학의 도구화 공백을 메운다. GitHub Spec Kit의 Specify CLI 설치부터 커맨드 체인 4단계·보조 커맨드·Hooks·Subagent·Evals 워크플로우와의 결합 지점, 그리고 Spec Slop 함정과 constitution vs CLAUDE.md 책임 분리까지 정리했다.

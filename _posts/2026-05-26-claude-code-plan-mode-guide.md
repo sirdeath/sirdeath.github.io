@@ -2,8 +2,8 @@
 title: Claude Code Plan Mode 실전 활용 — ExitPlanMode와 승인 게이트
 author: sirdeath
 date: 2026-05-26 10:00:00 +0900
-categories: [Claude-Code, Reference]
-tags: [claude-code, plan-mode, exit-plan-mode, agentic-ai, oh-my-claudecode, productivity]
+categories: ["Claude Code", 레퍼런스]
+tags: [claude-code, ai-agent, oh-my-claudecode]
 math: false
 mermaid: true
 description: Claude Code Plan Mode의 개념·활성화·ExitPlanMode 승인 게이트·켤 때와 끌 때·서브에이전트/AskUserQuestion 결합 패턴·안티패턴을 다룬 실전 가이드.

@@ -2,8 +2,8 @@
 title: "CLAUDE.md · AGENTS.md 설계 패턴 — 200 라인 원칙과 모듈화"
 author: sirdeath
 date: 2026-05-31 10:00:00 +0900
-categories: [Claude-Code, Reference]
-tags: [claude-code, claude-md, agents-md, agentic-ai, oh-my-claudecode, productivity, design-patterns]
+categories: ["Claude Code", 레퍼런스]
+tags: [claude-code, ai-agent, oh-my-claudecode, design-patterns]
 math: false
 mermaid: true
 description: CLAUDE.md와 AGENTS.md를 설계하는 실용 원칙. 200 라인 권장 근거, 필수 포함 항목, 피해야 할 안티패턴, @import를 활용한 모듈화, 검증 루프까지 — 본 저장소의 실제 사용 예를 발췌해 설명한다.

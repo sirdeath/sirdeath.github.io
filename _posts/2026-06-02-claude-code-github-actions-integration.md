@@ -2,8 +2,8 @@
 title: "Claude Code GitHub Actions 통합 완전 가이드 — @claude PR 자동화"
 author: sirdeath
 date: 2026-06-02 10:00:00 +0900
-categories: [Claude-Code, Workflow]
-tags: [claude-code, github-actions, automation, pr-review, anthropic, ci-cd, cost-optimization]
+categories: ["Claude Code", 워크플로]
+tags: [claude-code, ci-cd, workflow, code-review, anthropic, cost-optimization]
 math: false
 mermaid: true
 description: anthropics/claude-code-action v1.0 GA 기반 @claude PR 자동화 워크플로우를 공식 문서 1차 자료로 정리한다. YAML 구조·v1 breaking changes·Skills 호출·비용 가드까지 운용 관점으로 다룬다.

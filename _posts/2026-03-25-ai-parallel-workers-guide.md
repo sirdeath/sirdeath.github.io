@@ -2,8 +2,8 @@
 title: AI 병렬 작업 구축 가이드 - 여러 AI를 동시에 운용하여 생산성 극대화하기
 author: sirdeath
 date: 2026-03-25 23:58:00 +0900
-categories: [Claude-Code, Workflow]
-tags: [ai, parallel-workers, multi-agent, orchestration, productivity, automation, claude-code, workflow, "2026"]
+categories: ["Claude Code", 워크플로]
+tags: [multi-agent, workflow, claude-code]
 description: 여러 AI 에이전트를 동시에 운용하는 병렬 작업 구조를 다룬다. 파이프라인·포크-조인·마스터-워커 패턴, 작업 분해와 워커 설계, 의존성과 비용 관리 과제를 정리했다.
 math: false
 mermaid: true

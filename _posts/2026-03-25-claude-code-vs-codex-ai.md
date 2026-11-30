@@ -2,8 +2,8 @@
 title: Claude Code vs Codex - AI 코딩 에이전트 방법론 비교와 선택 가이드
 author: sirdeath
 date: 2026-03-25 00:00:00 +0900
-categories: [AI-Tooling, Compare]
-tags: [claude-code, openai-codex, ai-agents, development-tools, methodology, comparison, best-practices, workflow]
+categories: ["도구 비교"]
+tags: [claude-code, comparison, ai-agent, workflow]
 description: Claude Code와 OpenAI Codex의 설계 철학, 실행 환경, 오케스트레이션, 토큰 효율을 비교했다. 사용 사례별 선택 기준과 하이브리드 전략, 보안 고려사항을 정리했다.
 math: false
 mermaid: true

@@ -2,8 +2,8 @@
 title: AI 에이전트 컨텍스트 엔지니어링 — 메모리·하네스·다중 에이전트 통합 설계
 author: sirdeath
 date: 2026-05-27 10:00:00 +0900
-categories: [AI-Agent, Design]
-tags: [context-engineering, ai-agent, memory, harness, managed-agents, claude-code, multi-agent, "2026"]
+categories: ["에이전트 설계"]
+tags: [context-engineering, ai-agent, harness, claude-code, multi-agent]
 math: false
 mermaid: true
 description: Anthropic의 Context Engineering 개념을 중심으로 에이전트 메모리, 컨텍스트 컴팩션, Three-Agent Harness, Managed Agents를 하나의 설계 흐름으로 정리한다.

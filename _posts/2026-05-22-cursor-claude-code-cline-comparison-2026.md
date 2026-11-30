@@ -2,8 +2,8 @@
 title: "Cursor vs Claude Code vs Cline 실전 비교 2026 — 워크플로우 철학으로 보는 선택"
 author: sirdeath
 date: 2026-05-22 10:00:00 +0900
-categories: [AI-Tooling, Compare]
-tags: [cursor, claude-code, cline, ai-coding, comparison, workflow, byok, "2026"]
+categories: ["도구 비교"]
+tags: [cursor, claude-code, comparison, workflow, cost-optimization]
 math: false
 mermaid: true
 description: 2026년 5월 시점에서 Cursor·Claude Code·Cline 3대 AI 코딩 도구를 워크플로우 철학·비용·자율성 축으로 비교한다. 단순 기능 목록이 아닌, 어떤 개발자가 어떤 상황에서 무엇을 선택해야 하는지 기준을 제시한다.

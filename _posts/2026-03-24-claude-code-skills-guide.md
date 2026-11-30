@@ -2,8 +2,8 @@
 title: Claude Code 스킬 작성 완전 가이드 - AI 워크플로우 자동화의 핵심
 author: sirdeath
 date: 2026-03-24 23:58:00 +0900
-categories: [Claude-Code, Reference]
-tags: [claude, ai, automation, workflow, skills, oh-my-claudecode, productivity]
+categories: ["Claude Code", 레퍼런스]
+tags: [claude-code, workflow, skills, oh-my-claudecode]
 description: Claude Code 스킬의 개념과 로드 우선순위, SKILL.md 작성 구조를 정리했다. 내장 스킬 분석과 커스텀 스킬 작성 예시, 트러블슈팅과 체크리스트까지 다룬다.
 math: false
 mermaid: true

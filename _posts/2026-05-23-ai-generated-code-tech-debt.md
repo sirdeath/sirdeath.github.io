@@ -2,8 +2,8 @@
 title: AI 기술부채 회수 전략 — Comprehension Debt 시대의 생존법
 author: sirdeath
 date: 2026-05-23 10:00:00 +0900
-categories: [AI-Agent, Design]
-tags: [tech-debt, comprehension-debt, ai-code-review, claude-code, code-quality, refactoring]
+categories: ["에이전트 설계"]
+tags: [tech-debt, code-review, claude-code]
 math: false
 mermaid: true
 description: AI가 코드를 생성하는 속도가 빨라질수록 이해 없이 쌓이는 'Comprehension Debt'가 새로운 기술부채로 부상한다. 정량 데이터와 회수 전략을 단계별로 정리했다.

@@ -2,8 +2,8 @@
 title: AI 코딩 벤치마크 가이드 — SWE-bench·SWE-Lancer·Aider 리더보드 2026
 author: sirdeath
 date: 2026-06-05 10:00:00 +0900
-categories: [AI-Industry, News]
-tags: [swe-bench, swe-lancer, aider, benchmark, ai-coding, evaluation, leaderboard, "2026"]
+categories: ["업계 동향"]
+tags: [evals, comparison]
 math: false
 mermaid: true
 description: SWE-bench 가족·SWE-Lancer·Aider 리더보드 3종의 측정 대상과 한계를 A등급 1차 자료에 근거해 정리한다. 외부 벤치마크와 자체 evals의 책임 분리, 시점·셋·메트릭 3요소 독해법을 함께 안내한다.
