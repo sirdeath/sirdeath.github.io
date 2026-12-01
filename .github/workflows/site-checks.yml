@@ -24,7 +24,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # _plugins/posts-lastmod-hook.rb 가 git 이력을 읽는다
       - uses: ruby/setup-ruby@v1
@@ -46,7 +46,7 @@ jobs:
     name: 메타 점검
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: 3
@@ -62,7 +62,7 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       # 내부 링크(/posts/…)는 pages-deploy.yml 의 htmlproofer 가 본다 — 여기선 외부 링크만.
       - name: lychee
         id: lychee
@@ -100,7 +100,7 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       # 라이브 사이트를 잰다(배포된 결과). 대표글이 바뀌면 아래 URL 을 바꾼다.
       - name: lighthouse-ci
         id: lhci
