@@ -41,3 +41,103 @@
   height: auto; /* 테마 고정 높이(3rem)는 2줄이 한계라 문구가 길어지면 메뉴와 겹친다 */
   min-height: 3rem;
 }
+
+/* ═══ 외형(BW-44) — 군청 편집: 남색 사이드바 · 금색 한 점 · 얇은 테두리 카드 ═══
+   테마 색은 CSS 변수만 덮는다(라이트·다크 둘 다). 글꼴 로드는 _includes/metadata-hook.html. */
+@mixin bw44-light {
+  --main-bg: #ffffff; --main-border-color: #eceef2;
+  --text-color: #2b313b; --heading-color: #111827; --text-muted-color: #5f6672; --label-color: #4b5563;
+  --link-color: #1d4e89; --link-underline-color: transparent;
+  --sidebar-bg: #1f2a37; --sidebar-border-color: #1f2a37; --sidebar-muted-color: #c7cdd6;
+  --sidebar-active-color: #ffffff; --sidebar-hover-bg: rgb(255 255 255 / 8%);
+  --sidebar-btn-bg: rgb(255 255 255 / 8%); --sidebar-btn-color: #c7cdd6;
+  --site-title-color: #f3ead2; --site-subtitle-color: #c7cdd6; --avatar-border-color: #c9a227;
+  --topbar-bg: rgb(255 255 255 / 88%);
+  --card-bg: #ffffff; --card-shadow: none; --card-hover-bg: #f6f7f9;
+  --btn-border-color: #e3e6eb; --tag-border: #e3e6eb;
+  --toc-highlight: #1d4e89; --blockquote-border-color: #c9a227;
+  --highlight-bg-color: #f6f7f9; --language-border-color: #e3e6eb; --inline-code-bg: rgb(31 42 55 / 7%);
+  --bw44-gold: #c9a227; --bw44-gold-text: #8a6d0b; --bw44-content-underline: #c9a227;
+  --bw44-card-border: #e5e8ed; --bw44-card-hover-border: #1d4e89;
+}
+@mixin bw44-dark {
+  --main-bg: #11161d; --main-border-color: #232b37;
+  --text-color: #c9ced6; --heading-color: #eef0f3; --text-muted-color: #969da8; --label-color: #b3b9c2;
+  --link-color: #93b8ee; --link-underline-color: transparent;
+  --sidebar-bg: #0b1016; --sidebar-border-color: #1a2230; --sidebar-muted-color: #a9b0bb;
+  --sidebar-active-color: #ffffff; --sidebar-hover-bg: rgb(255 255 255 / 6%);
+  --site-title-color: #f3ead2; --site-subtitle-color: #a9b0bb; --avatar-border-color: #d9b44a;
+  --topbar-bg: rgb(17 22 29 / 88%); /* = --main-bg — 상단바가 따로 뜬 띠로 보이지 않게 */
+  --card-bg: #161c25; --card-shadow: none; --card-hover-bg: #1b2330;
+  --btn-border-color: #263041; --tag-border: #263041;
+  --toc-highlight: #d9b44a; --blockquote-border-color: #8a7330;
+  --highlight-bg-color: #0d1218; --language-border-color: #232b37;
+  --bw44-gold: #d9b44a; --bw44-gold-text: #d9b44a; --bw44-content-underline: #8a7330;
+  --bw44-card-border: #232b37; --bw44-card-hover-border: #93b8ee;
+}
+:root[data-bs-theme='light'] { @include bw44-light; }
+:root[data-bs-theme='dark'] { @include bw44-dark; }
+@media (prefers-color-scheme: light) { :root:not([data-bs-theme]) { @include bw44-light; } }
+@media (prefers-color-scheme: dark) { :root:not([data-bs-theme]) { @include bw44-dark; } }
+
+/* 글꼴·한글 타이포 */
+body, h1, h2, h3, h4, h5, h6, .card-title, #sidebar, #topbar, .post-meta {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+}
+code, pre, kbd, .highlight { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+body { word-break: keep-all; overflow-wrap: break-word; }
+h1, h2, h3, h4, h5, h6 { letter-spacing: -0.015em; }
+article .content { font-size: 1.0625rem; line-height: 1.85; }
+article .content p { margin-bottom: 1.25rem; }
+article .content h2 { margin-top: 3rem; font-weight: 700; }
+article .content h3 { margin-top: 2.25rem; font-weight: 700; }
+article .content { --link-underline-color: var(--bw44-content-underline); } /* 금색 밑줄은 본문 링크에만 */
+article header h1 { font-weight: 800; line-height: 1.3; }
+
+/* 사이드바 */
+#sidebar { border-right: 0; }
+#sidebar .site-title { font-weight: 800; letter-spacing: -0.02em; }
+#sidebar .site-subtitle { color: var(--site-subtitle-color) !important; opacity: 1; }
+#sidebar .nav .nav-item .nav-link { border-radius: 0.5rem; }
+#sidebar .nav .nav-item.active .nav-link { box-shadow: inset 3px 0 0 var(--bw44-gold); }
+
+/* 홈 머리말 — 넓은 화면(850px 이상)에선 위 .home-intro 띠를 머리말로 바꿔 보인다(좁은 화면은 띠 그대로) */
+@media all and (min-width: 850px) {
+  .home-intro {
+    display: block; margin: 1rem 0 0.5rem; padding: 0 0 1.5rem;
+    border-left: 0; border-bottom: 1px solid var(--main-border-color); border-radius: 0;
+    background: none; box-shadow: none; color: var(--text-muted-color); font-size: 1rem;
+    .home-intro-title { font-size: 1.75rem; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
+  }
+}
+
+/* 홈 카드 — 실제 카드 상자는 .post-preview */
+#post-list .card-wrapper .post-preview {
+  border: 1px solid var(--bw44-card-border); border-radius: 12px;
+  transition: border-color .15s ease, transform .15s ease;
+  &:hover { border-color: var(--bw44-card-hover-border); transform: translateY(-2px); }
+}
+#post-list .card-wrapper:has(.pin) .post-preview { border-left: 4px solid var(--bw44-gold); }
+#post-list .card-wrapper:has(.pin) .card-title::before { content: '대표 · '; color: var(--bw44-gold-text); }
+#post-list .card .card-body .card-title { font-size: 1.3rem; font-weight: 700; line-height: 1.4; white-space: normal; }
+@media all and (max-width: 767.98px) {
+  #post-list .card .card-body .card-title { font-size: 1.15rem; font-weight: 650; }
+}
+#post-list .card .card-body .card-text.content p { line-height: 1.7; }
+#post-list .card .pin { color: var(--bw44-gold); }
+
+/* 태그·코드블록·인용 */
+.post-tag { border-radius: 999px; }
+div.highlighter-rouge, figure.highlight { border: 1px solid var(--language-border-color); border-radius: 10px !important; overflow: hidden; }
+.code-header { border-bottom: 1px solid var(--language-border-color); }
+blockquote { border-left-width: 3px !important; }
+
+/* 글 끝 — 관련 글 카드·이전/다음을 홈 카드와 같은 문법으로 */
+#related-posts .post-preview {
+  border: 1px solid var(--bw44-card-border); border-radius: 12px;
+  transition: border-color .15s ease;
+  &:hover { border-color: var(--bw44-card-hover-border); }
+}
+#related-posts .card h4 { font-size: 1.05rem; font-weight: 700; line-height: 1.45; color: var(--heading-color); }
+.post-navigation .btn { border-color: var(--bw44-card-border); }
+.post-navigation .btn:not(.disabled):hover { border-color: var(--bw44-card-hover-border); }
