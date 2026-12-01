@@ -4,6 +4,8 @@ author: sirdeath
 date: 2026-06-07 10:00:00 +0900
 categories: [Meta, AQ]
 tags: [ai-quartermaster, hallucination, content-pipeline, retrospective, audit, "2026"]
+series: aq-ops
+series_order: 1
 math: false
 mermaid: true
 pin: true

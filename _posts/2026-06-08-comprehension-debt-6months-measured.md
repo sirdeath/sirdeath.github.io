@@ -4,6 +4,8 @@ author: sirdeath
 date: 2026-06-08 10:00:00 +0900
 categories: [Meta, AQ]
 tags: [comprehension-debt, content-pipeline, retrospective, technical-debt, ai-quartermaster, "2026"]
+series: aq-ops
+series_order: 2
 math: false
 mermaid: true
 description: "AI 생성 콘텐츠 29편의 git log·PR 데이터로 Comprehension Debt의 실제 축적·회수 패턴을 측정했다. 콘텐츠 정정 커밋 15건 분석, 글 유형별 부채 패턴 비교, 회수 전략 3가지 도입 효과를 정리한다."

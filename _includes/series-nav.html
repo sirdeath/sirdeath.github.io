@@ -1,0 +1,51 @@
+{%- comment -%}
+  연재 안내.
+  include.position = top    → 글 맨 위 한 줄
+  include.position = bottom → 글 끝 목차(현재 화 강조) + 연재 안 이전/다음
+  page.series 가 _data/series.yml 에 없으면 아무것도 그리지 않는다.
+{%- endcomment -%}
+{%- if page.series -%}
+  {%- assign _s = site.data.series | where: 'id', page.series | first -%}
+  {%- if _s -%}
+    {%- assign _eps = site.posts | where: 'series', page.series | where: 'series_active', true | where_exp: 'p', 'p.hidden != true' | sort: 'series_order' -%}
+    {%- assign _total = _eps | size -%}
+    {%- assign _tab = '/series/' | relative_url | append: '#' | append: _s.id -%}
+    {%- if include.position == 'top' -%}
+<div class="series-top border-start border-3 border-primary ps-3 py-1 mb-4 small text-muted">
+  <i class="fas fa-book-open fa-fw me-1"></i>연재 <a href="{{ _tab }}">〈{{ _s.title | escape }}〉</a> {{ page.series_order }}화 · 전체 {{ _total }}화 — 목차는 글 끝에
+</div>
+    {%- else -%}
+      {%- assign _prev = nil -%}
+      {%- assign _next = nil -%}
+      {%- for ep in _eps -%}
+        {%- if ep.url == page.url -%}
+          {%- assign _i = forloop.index0 -%}
+          {%- if _i > 0 -%}{%- assign _pi = _i | minus: 1 -%}{%- assign _prev = _eps[_pi] -%}{%- endif -%}
+          {%- assign _ni = _i | plus: 1 -%}
+          {%- if _ni < _total -%}{%- assign _next = _eps[_ni] -%}{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+<section class="series-nav card mt-5 mb-2" aria-label="연재 목차">
+  <div class="card-body">
+    <p class="mb-1 small text-muted"><i class="fas fa-book-open fa-fw me-1"></i>연재</p>
+    <p class="fw-bold mb-2"><a href="{{ _tab }}">{{ _s.title | escape }}</a></p>
+    <ol class="mb-3 ps-4">
+      {%- for ep in _eps %}
+      <li>
+        {%- if ep.url == page.url -%}
+        <strong>{{ ep.title }}</strong> <span class="small text-muted">(지금 읽는 글)</span>
+        {%- else -%}
+        <a href="{{ ep.url | relative_url }}">{{ ep.title }}</a>
+        {%- endif -%}
+      </li>
+      {%- endfor %}
+    </ol>
+    <div class="d-flex justify-content-between gap-2 small">
+      <span>{% if _prev %}← <a href="{{ _prev.url | relative_url }}">이전 화</a>{% endif %}</span>
+      <span>{% if _next %}<a href="{{ _next.url | relative_url }}">다음 화</a> →{% elsif _s.complete != true %}다음 화 준비 중{% endif %}</span>
+    </div>
+  </div>
+</section>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

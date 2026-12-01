@@ -4,6 +4,7 @@ author: sirdeath
 date: 2026-03-25 23:58:00 +0900
 categories: [Claude-Code, Workflow]
 tags: [ai, parallel-workers, multi-agent, orchestration, productivity, automation, claude-code, workflow, "2026"]
+description: 여러 AI 에이전트를 동시에 운용하는 병렬 작업 구조를 다룬다. 파이프라인·포크-조인·마스터-워커 패턴, 작업 분해와 워커 설계, 의존성과 비용 관리 과제를 정리했다.
 math: false
 mermaid: true
 ---
