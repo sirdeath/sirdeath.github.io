@@ -45,9 +45,9 @@ git push
 ```mermaid
 graph TD
     A[스킬 실행 요청] --> B{스킬 탐색}
-    B --> C[.omc/skills/ (프로젝트)]
-    B --> D[~/.claude/skills/omc-learned/ (글로벌)]
-    B --> E[내장 스킬 (28개)]
+    B --> C[".omc/skills/ (프로젝트)"]
+    B --> D["~/.claude/skills/omc-learned/ (글로벌)"]
+    B --> E["내장 스킬 (28개)"]
     C --> F[프로젝트 스킬 우선]
     D --> F
     E --> F
