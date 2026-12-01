@@ -1,0 +1,146 @@
+name: "Site Checks (no deploy)"
+
+# 점검 전용 워크플로 — 배포하지 않는다.
+# 배포는 pages-deploy.yml 하나뿐이다(중복 배포 워크플로로 충돌한 이력이 있다).
+# 이 파일에 pages/id-token 권한·deploy 액션·concurrency "pages" 를 넣지 마라.
+on:
+  schedule:
+    - cron: "0 0 * * 1" # 매주 월요일 09:00 KST
+  workflow_dispatch:
+  # 모든 PR — 경로 필터를 두지 않는다. build 잡이 PR 머지의 필수 체크라
+  # 필터에 걸려 안 돌면 체크 0건 → 머지 가드가 거부한다.
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: 빌드 검증
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # _plugins/posts-lastmod-hook.rb 가 git 이력을 읽는다
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3
+          bundler-cache: true
+      # pages-deploy.yml 의 Build site·Test site 와 같은 명령·옵션 — 산출을 올리지 않는다.
+      - name: Build site
+        run: bundle exec jekyll b -d _site
+        env:
+          JEKYLL_ENV: "production"
+      - name: Test site
+        run: |
+          bundle exec htmlproofer _site \
+            --disable-external \
+            --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+
+  meta:
+    name: 메타 점검
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3
+      # 알림만 한다. --strict 는 빌드를 깨는 문제(숫자 태그·front matter 파싱 실패)만 실패로 올린다.
+      - name: Front matter 점검
+        run: ruby .github/scripts/check-meta.rb --strict
+
+  links:
+    name: 외부 링크 점검
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+      # 내부 링크(/posts/…)는 pages-deploy.yml 의 htmlproofer 가 본다 — 여기선 외부 링크만.
+      - name: lychee
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          args: >-
+            --no-progress
+            --base-url https://sirdeath.github.io
+            --exclude '^https?://sirdeath\.github\.io'
+            --max-concurrency 8
+            --timeout 20
+            --max-retries 2
+            --accept '200..=299,429'
+            './_posts/*.md'
+            './_tabs/*.md'
+      - name: 깨진 링크 이슈
+        if: steps.lychee.outputs.exit_code != 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          {
+            echo "실행: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            cat lychee/out.md
+          } > lychee-issue.md
+          .github/scripts/report-issue.sh link-check "외부 링크 깨짐 (site-checks)" lychee-issue.md
+
+  lighthouse:
+    name: Lighthouse
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+      # 라이브 사이트를 잰다(배포된 결과). 대표글이 바뀌면 아래 URL 을 바꾼다.
+      - name: lighthouse-ci
+        id: lhci
+        continue-on-error: true
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://sirdeath.github.io/
+            https://sirdeath.github.io/posts/building-effective-agents-korean-analysis/
+            https://sirdeath.github.io/posts/ai-coding-harness-guide/
+          configPath: ./.github/lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: false
+      - name: 점수 요약
+        if: always()
+        env:
+          RESULTS: ${{ steps.lhci.outputs.resultsPath }}
+        run: |
+          manifest="$RESULTS/manifest.json"
+          if [ ! -f "$manifest" ]; then
+            echo "manifest 없음 — Lighthouse 가 결과를 남기지 못했다" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          {
+            echo "## Lighthouse (모바일 · 3회 중 대표 실행)"
+            echo
+            echo "| URL | 성능 | 접근성 | 권장사항 | SEO |"
+            echo "|---|---|---|---|---|"
+            jq -r '.[] | select(.isRepresentativeRun) |
+              "| \(.url) | \(.summary.performance) | \(.summary.accessibility) | \(.summary["best-practices"]) | \(.summary.seo) |"' "$manifest"
+          } | tee -a "$GITHUB_STEP_SUMMARY" > lighthouse-summary.md
+      - name: 점수 하락 이슈
+        if: steps.lhci.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          {
+            echo "임계 미달(.github/lighthouserc.json). 실행: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            cat lighthouse-summary.md 2>/dev/null || echo "(요약 없음 — 실행 로그 확인)"
+          } > lighthouse-issue.md
+          .github/scripts/report-issue.sh lighthouse "Lighthouse 점수 하락 (site-checks)" lighthouse-issue.md
