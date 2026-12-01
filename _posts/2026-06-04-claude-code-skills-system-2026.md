@@ -2,8 +2,8 @@
 title: "Claude Code Skills 시스템 2026 — Custom Commands 합병과 context fork 패턴"
 author: sirdeath
 date: 2026-06-04 10:00:00 +0900
-categories: [Claude-Code, Reference]
-tags: [claude-code, skills, custom-commands, context-fork, frontmatter, "2026"]
+categories: ["Claude Code", 레퍼런스]
+tags: [claude-code, skills]
 math: false
 mermaid: true
 description: "Anthropic 공식 Claude Code Skills 시스템(2026 시점)을 'Extend Claude with skills' 공식 문서 기준으로 정리한다. Custom Commands → Skills 합병, frontmatter 필드 카탈로그, context fork 모드, `!` 백틱 동적 컨텍스트 주입, skill content lifecycle, allowed-tools / skillOverrides 거버넌스를 다룬다."

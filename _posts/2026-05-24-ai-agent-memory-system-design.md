@@ -2,8 +2,8 @@
 title: AI 에이전트 메모리 시스템 설계 — 단기·장기 메모리와 영속화 패턴
 author: sirdeath
 date: 2026-05-24 22:00:00 +0900
-categories: [AI-Agent, Design]
-tags: [ai-agent, memory, long-term-memory, rag, oh-my-claudecode, claude-code, "2026"]
+categories: ["에이전트 설계"]
+tags: [ai-agent, context-engineering, oh-my-claudecode, claude-code]
 math: false
 mermaid: true
 description: AI 에이전트의 단기·장기 메모리 아키텍처, 영속화 패턴, 그리고 oh-my-claudecode 스택의 실제 메모리 운용 사례를 정리했다. 컨텍스트 창의 한계를 넘어 에이전트가 지식을 어떻게 저장하고 소환하는지 살펴본다.

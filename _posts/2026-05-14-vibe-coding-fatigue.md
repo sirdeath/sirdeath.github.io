@@ -2,8 +2,8 @@
 title: 바이브 코딩 피로(Vibe Coding Fatigue) — AI 개발자의 번아웃을 명명하다
 author: sirdeath
 date: 2026-05-14 22:00:00 +0900
-categories: [AI-Industry, News]
-tags: [vibe-coding, agentic-fatigue, ai-brain-fry, claude-code, burnout, productivity]
+categories: ["업계 동향"]
+tags: [vibe-coding, claude-code]
 math: false
 mermaid: true
 description: 2026년 AI 코딩이 일상이 된 지금, 개발자들은 새로운 형태의 피로를 경험하고 있다. Agentic Fatigue, AI Brain Fry, Review Fatigue — 세 가지 유형으로 진단하고, 운영 원칙으로 극복하는 법을 정리했다.

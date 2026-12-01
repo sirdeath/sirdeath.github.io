@@ -2,8 +2,8 @@
 title: "Claude Code 서브에이전트 설계 패턴 — 언제·어떻게 쪼갤 것인가"
 author: sirdeath
 date: 2026-05-19 10:00:00 +0900
-categories: [Claude-Code, Reference]
-tags: [claude-code, ai, multi-agent, subagent, orchestration, design-patterns, productivity, "2026"]
+categories: ["Claude Code", 레퍼런스]
+tags: [claude-code, multi-agent, design-patterns]
 description: Claude Code 서브에이전트를 언제 어떻게 나눌지 5가지 분리 휴리스틱으로 정리했다. Orchestrator-Worker와 Reviewer-Verifier 패턴, 쪼개면 손해인 안티패턴 4가지를 다룬다.
 math: false
 mermaid: true

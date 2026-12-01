@@ -2,8 +2,8 @@
 title: AI 코딩 하네스 구축 가이드 - 2026년 자동화 워크플로우 완전 정복
 author: sirdeath
 date: 2026-03-25 23:59:00 +0900
-categories: [Claude-Code, Workflow]
-tags: [ai, coding, harness, automation, workflow, claude, cursor, copilot, devops, "2026"]
+categories: ["Claude Code", 워크플로]
+tags: [harness, workflow, claude-code, cursor, comparison, ci-cd]
 description: AI 코딩 하네스의 개념과 컨텍스트 엔지니어링, 제약 조건, 피드백 루프 같은 구성요소를 정리했다. Claude Code·Cursor·Copilot 비교와 단계별 구축, CI/CD 연동을 다룬다.
 math: false
 mermaid: true

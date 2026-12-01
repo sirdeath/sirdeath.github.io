@@ -2,8 +2,8 @@
 title: Claude Code 스킬 작성 팁 - 실전에서 바로 쓰는 베스트 프랙티스
 author: sirdeath
 date: 2026-03-24 23:59:00 +0900
-categories: [Claude-Code, Reference]
-tags: [claude, ai, skills, tips, best-practices, workflow, automation, productivity]
+categories: ["Claude Code", 레퍼런스]
+tags: [claude-code, skills, workflow]
 description: Claude Code 스킬의 이름·트리거 설정, 모델 선택, 단계별 구조화, 파이프라인 연결 같은 작성 팁을 24개 항목으로 모았다. 자주 겪는 문제와 보안, 성과 측정도 다룬다.
 math: false
 mermaid: true

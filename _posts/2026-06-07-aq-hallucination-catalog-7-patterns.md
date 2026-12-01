@@ -2,8 +2,8 @@
 title: AI Quartermaster 운영 회고 — 환각 패턴 도감 7가지 (A~G)
 author: sirdeath
 date: 2026-06-07 10:00:00 +0900
-categories: [Meta, AQ]
-tags: [ai-quartermaster, hallucination, content-pipeline, retrospective, audit, "2026"]
+categories: ["블로그 운영"]
+tags: [ai-quartermaster]
 series: aq-ops
 series_order: 1
 math: false

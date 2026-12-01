@@ -2,8 +2,8 @@
 title: AI 코딩 에이전트 평가(Evals) — Anthropic Evals 프레임으로 회귀 잡기
 author: sirdeath
 date: 2026-05-29 10:00:00 +0900
-categories: [AI-Agent, Design]
-tags: [ai, evals, claude-code, regression, ai-coding-agent, anthropic, ci/cd, "2026"]
+categories: ["에이전트 설계"]
+tags: [evals, claude-code, ai-agent, anthropic, ci-cd]
 math: false
 mermaid: true
 description: Anthropic의 evals 프레임워크와 Claude Agent SDK를 활용해 AI 코딩 에이전트의 품질을 측정하고, 재현 가능한 골든셋과 회귀 게이트를 CI/CD에 통합하는 방법을 단계별로 안내한다.

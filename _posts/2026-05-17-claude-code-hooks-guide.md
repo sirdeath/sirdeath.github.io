@@ -2,8 +2,8 @@
 title: Claude Code Hooks 완전 가이드 — Lifecycle 이벤트와 자동화·보안 가드
 author: sirdeath
 date: 2026-05-17 23:00:00 +0900
-categories: [Claude-Code, Reference]
-tags: [claude-code, hooks, lifecycle, automation, security, oh-my-claudecode, workflow]
+categories: ["Claude Code", 레퍼런스]
+tags: [claude-code, workflow, security, oh-my-claudecode]
 math: false
 mermaid: true
 description: Claude Code Hooks의 라이프사이클 이벤트를 한국어로 정리했다. PreToolUse 보안 차단부터 SessionStart 메모리 주입, PreCompact 컨텍스트 보존까지 — settings.json 구조와 디버깅 절차를 포함한 실전 가이드.

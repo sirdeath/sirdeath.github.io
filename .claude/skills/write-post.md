@@ -44,6 +44,22 @@ mermaid: false
 - [ ] `categories`와 `tags`가 배열 `[]` 형식 확인
 - [ ] 한국어 날짜 표현(오전/오후 등) 사용하지 않았는지 확인
 - [ ] `math`, `mermaid`는 실제 사용 여부에 따라 true/false 설정
+- [ ] `categories`·`tags` 는 아래 **분류 목록**에서 고른다
+
+**분류 목록** (2026-11 정리 — 태그 121 → 23 · 카테고리 이름 15 → 8):
+
+| 카테고리 | 쓰는 글 |
+|---|---|
+| `[Claude Code, 레퍼런스]` | 기능 하나를 깊게 설명하는 가이드 |
+| `[Claude Code, 워크플로]` | 여러 기능을 엮어 일하는 방식 |
+| `[Claude Code, 사용 후기]` | 써 보고 남기는 평가 |
+| `[에이전트 설계]` | 에이전트 구조·패턴·보안·평가 |
+| `[도구 비교]` | 도구·요금·방식 비교 |
+| `[업계 동향]` | 발표·표준·흐름 정리 |
+| `[블로그 운영]` | 이 블로그를 굴리는 기록 |
+
+태그 = 기존 23개를 먼저 쓴다: `claude-code` `ai-agent` `workflow` `oh-my-claudecode` `multi-agent` `anthropic` `comparison` `skills` `mcp` `security` `ai-quartermaster` `ci-cd` `code-review` `context-engineering` `cost-optimization` `cursor` `design-patterns` `evals` `harness` `python` `spec-driven-development` `tech-debt` `vibe-coding`.
+새 태그는 **같은 주제 글이 2편 이상 될 때만** 만든다(한 편짜리 태그는 내용 없는 태그 페이지를 하나 더 만든다). 연도(`2026`)·`ai`·`llm`·`productivity` 처럼 모든 글에 해당하는 태그는 달지 않는다.
 
 ### 4단계: 콘텐츠 작성
 - 한국어로 작성

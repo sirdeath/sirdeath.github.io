@@ -2,8 +2,8 @@
 title: Anthropic Engineering 2025 베스트 7 — 한국어 큐레이션
 author: sirdeath
 date: 2026-06-10 10:00:00 +0900
-categories: [AI-Industry, News]
-tags: [anthropic, engineering-blog, curation, agent, skills, mcp, "2025"]
+categories: ["업계 동향"]
+tags: [anthropic, ai-agent, skills, mcp]
 math: false
 mermaid: true
 description: "Anthropic Engineering 블로그 2025-09~11 발행 7편을 한국어로 큐레이션한다. 각 글의 영문 직접 인용·한국어 요약·본 블로그 연결 글 매핑을 담았다."

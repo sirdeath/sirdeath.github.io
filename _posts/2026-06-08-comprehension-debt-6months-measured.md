@@ -2,8 +2,8 @@
 title: Comprehension Debt 6개월 실측 — AI 블로그 29편 운영의 부채 데이터
 author: sirdeath
 date: 2026-06-08 10:00:00 +0900
-categories: [Meta, AQ]
-tags: [comprehension-debt, content-pipeline, retrospective, technical-debt, ai-quartermaster, "2026"]
+categories: ["블로그 운영"]
+tags: [tech-debt, ai-quartermaster]
 series: aq-ops
 series_order: 2
 math: false

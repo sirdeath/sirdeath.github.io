@@ -2,8 +2,8 @@
 title: Vibe Coding에서 Spec-Driven Development로 — 2026 실무 전환 가이드
 author: sirdeath
 date: 2026-05-20 22:00:00 +0900
-categories: [AI-Industry, News]
-tags: [spec-driven-development, vibe-coding, claude-code, agentic-ai, tdd, "2026"]
+categories: ["업계 동향"]
+tags: [spec-driven-development, vibe-coding, claude-code, ai-agent]
 math: false
 mermaid: true
 description: Karpathy의 vibe coding은 throwaway 코드를 전제했다. 프로덕션 코드에서 AI를 안전하게 쓰는 방법은 Spec-Driven Development다. CLAUDE.md 컨텍스트 고정, Plan Mode, 휴먼 게이트, 점진적 도입 로드맵까지 실무 패턴을 정리했다.

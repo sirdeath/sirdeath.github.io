@@ -2,8 +2,8 @@
 title: "oh-my-claudecode(OMC) 6개월 사용 후기 — 도움 된 곳·안 된 곳·vanilla로 충분한 곳"
 author: sirdeath
 date: 2026-06-09 10:00:00 +0900
-categories: [Claude-Code, Review]
-tags: [claude-code, oh-my-claudecode, omc, multi-agent, skills, autopilot, ralph, ultrawork, productivity, "2026"]
+categories: ["Claude Code", "사용 후기"]
+tags: [claude-code, oh-my-claudecode, multi-agent, skills]
 math: false
 mermaid: true
 description: "OMC(oh-my-claudecode) v4.x를 Jekyll 콘텐츠 파이프라인에 6개월간 적용한 사용자 시각 후기. 도움된 영역·사용자 환경 미스매치 영역·vanilla Claude Code로 충분한 영역·OMC가 필수인 영역을 비교표·호출 예시·Mermaid 의사결정 다이어그램으로 정리한다."
