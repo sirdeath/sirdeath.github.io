@@ -52,7 +52,7 @@ layout: default
 {% endif %}
 
 {% if paginator.page == 1 %}
-  <!-- 홈 머리 소개 한 줄 — 사이드바가 접히는 좁은 화면(850px 미만)에서만 보인다. 문구 첫 줄 = _config.yml tagline -->
+  <!-- 홈 머리 소개 한 줄 — 좁은 화면(850px 미만)은 금색 띠, 넓은 화면은 머리말로 보인다(모양 = assets/css). 문구 첫 줄 = _config.yml tagline -->
   <div class="home-intro">
     <span class="home-intro-title">{{ site.tagline }}</span>
     AI 코딩 에이전트를 직접 굴린 기록과 도구 해설을 남깁니다. <a href="{{ '/about/' | relative_url }}">소개 보기 →</a>
