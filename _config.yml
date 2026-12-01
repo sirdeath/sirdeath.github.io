@@ -16,10 +16,11 @@ timezone: Asia/Seoul
 
 title: sirdeath # the main title
 
-tagline: Better late than Never # it will display as the subtitle
+tagline: AI 군단을 혼자 지휘하는 개발자의 병법 노트 # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  Developer
+  AI 코딩 에이전트 여러 개를 혼자 지휘하며 일하는 개발자의 실전 기록.
+  Claude Code·멀티 세션 운영에서 실제로 깨진 것과 고친 것을 병법의 언어로 정리합니다.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
@@ -28,8 +29,8 @@ url: "https://sirdeath.github.io"
 github:
   username: sirdeath # change to your GitHub username
 
-twitter:
-  username: # change to your Twitter username
+# twitter.username: X(트위터) 계정이 생기면 여기와 _data/contact.yml 의 twitter 항목을 함께 켠다.
+#   빈 값으로 두면 twitter:site 메타가 비어 나가 지웠다.
 
 social:
   # Change to your full name.
@@ -104,7 +105,8 @@ theme_mode: # [light | dark]
 cdn:
 
 # the avatar on sidebar, support local or CORS resources
-avatar: /assets/img/avatar.png
+# 아바타 = 자체 兵 모노그램(SVG). 위 주석의 assets/img/avatar.png 는 이전 이미지 — 되돌릴 때 이 값만 바꾼다.
+avatar: /assets/img/avatar-monogram.svg
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.

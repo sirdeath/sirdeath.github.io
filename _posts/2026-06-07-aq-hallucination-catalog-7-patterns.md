@@ -6,6 +6,7 @@ categories: [Meta, AQ]
 tags: [ai-quartermaster, hallucination, content-pipeline, retrospective, audit, "2026"]
 math: false
 mermaid: true
+pin: true
 description: AQ 자동 생성 PR 29편 검수 데이터를 기반으로 반복 환각 패턴 7가지(A~G)를 도감 형태로 정리했다. 실측 PR 번호·정정 커밋·CHK 명령과 함께 AI 콘텐츠 파이프라인 가드레일 설계의 1차 사례를 제공한다.
 ---
 
