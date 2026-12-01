@@ -2,7 +2,7 @@
 title: GitHub Pages 를 이용하여 블로그 만들어 보자
 author: sirdeath
 date: 2023-10-26 22:40:00 +0900
-categories: ["블로그 운영"]
+categories: []
 tags: []
 description: 회사 업무용 GitHub 계정만 쓰다가 개인 계정으로 GitHub Pages 블로그를 만들어 보기로 한 계기를 짧게 적은 시작 글이다.
 math: true

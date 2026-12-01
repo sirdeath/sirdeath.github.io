@@ -1,5 +1,5 @@
 ---
-title: Comprehension Debt 6개월 실측 — AI 블로그 29편 운영의 부채 데이터
+title: Comprehension Debt 약 2.5개월 실측 — AI 블로그 29편 운영의 부채 데이터
 author: sirdeath
 date: 2026-06-08 10:00:00 +0900
 categories: ["블로그 운영"]
@@ -277,3 +277,8 @@ echo "=== 완료 ==="
 [^harnesses]: Anthropic Engineering, *"Effective harnesses for long-running agents"*, 2025-11-26. <https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents>. 장기 실행 에이전트의 부채 누적 시점.
 
 [^context]: Anthropic Engineering, *"Effective context engineering for AI agents"*, 2025-09-29. <https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents>. 컨텍스트 부채와 회수 가능성.
+
+---
+
+> **정정 내역** · 2026-12-01 — 제목의 "6개월"을 "약 2.5개월"로 고쳤습니다. 이 글이 다룬 기간은 AQ 첫 글 게시일(2026-03-22)부터 이 글 게시일(2026-06-08)까지 78일이라, 6개월은 사실과 달랐습니다.
+{: .prompt-info }

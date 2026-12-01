@@ -1,17 +1,17 @@
 ---
-title: "oh-my-claudecode(OMC) 6개월 사용 후기 — 도움 된 곳·안 된 곳·vanilla로 충분한 곳"
+title: "oh-my-claudecode(OMC) 약 2개월 사용 후기 — 도움 된 곳·안 된 곳·vanilla로 충분한 곳"
 author: sirdeath
 date: 2026-06-09 10:00:00 +0900
 categories: ["Claude Code", "사용 후기"]
 tags: [claude-code, oh-my-claudecode, multi-agent, skills]
 math: false
 mermaid: true
-description: "OMC(oh-my-claudecode) v4.x를 Jekyll 콘텐츠 파이프라인에 6개월간 적용한 사용자 시각 후기. 도움된 영역·사용자 환경 미스매치 영역·vanilla Claude Code로 충분한 영역·OMC가 필수인 영역을 비교표·호출 예시·Mermaid 의사결정 다이어그램으로 정리한다."
+description: "OMC(oh-my-claudecode) v4.x를 Jekyll 콘텐츠 파이프라인에 약 2개월간 적용한 사용자 시각 후기. 도움된 영역·사용자 환경 미스매치 영역·vanilla Claude Code로 충분한 영역·OMC가 필수인 영역을 비교표·호출 예시·Mermaid 의사결정 다이어그램으로 정리한다."
 ---
 
 ## 이 글의 범위
 
-이 글은 **Jekyll 정적 블로그 콘텐츠 파이프라인**을 운용하는 단일 사용자 관점에서 oh-my-claudecode(OMC) v4.x를 6개월간 사용한 경험을 정리한다.[^omc-repo][^omc-site] 코드베이스 규모나 팀 구조가 다른 환경에서는 결론이 달라질 수 있다.
+이 글은 **Jekyll 정적 블로그 콘텐츠 파이프라인**을 운용하는 단일 사용자 관점에서 oh-my-claudecode(OMC) v4.x를 약 2개월간 사용한 경험을 정리한다.[^omc-repo][^omc-site] 코드베이스 규모나 팀 구조가 다른 환경에서는 결론이 달라질 수 있다.
 
 이 블로그의 파이프라인은 다음과 같다: GitHub Issues에 포스트 명세 작성 → AQ(AI-Quartermaster) 봇이 이슈를 읽고 Phase를 생성 → Claude Code + OMC가 worktree에서 포스트를 작성 → PR로 머지. 비교적 **반복성이 높고 파일 수가 적은** 워크플로우다.
 
@@ -155,9 +155,9 @@ vanilla Claude Code에서 병렬 에이전트를 실행하려면 `Agent` 도구�
 
 ---
 
-## 7. 6개월 후 도입 기준 — 의사결정 매트릭스
+## 7. 도입 기준 — 의사결정 매트릭스
 
-6개월의 경험에서 도출한 OMC 도입 판단 기준이다. 아래 플로우차트를 따라가면 어느 레이어가 적합한지 판단할 수 있다.
+약 2개월의 경험에서 도출한 OMC 도입 판단 기준이다. 아래 플로우차트를 따라가면 어느 레이어가 적합한지 판단할 수 있다.
 
 ```mermaid
 flowchart TD
@@ -210,7 +210,7 @@ flowchart TD
 
 ## 맺음말
 
-6개월간 OMC를 콘텐츠 파이프라인에 올려놓고 얻은 핵심 결론은 두 가지다.
+약 2개월간 OMC를 콘텐츠 파이프라인에 올려놓고 얻은 핵심 결론은 두 가지다.
 
 **OMC는 오케스트레이션 레이어다.** vanilla Claude Code를 대체하는 것이 아니라, vanilla가 이미 제공하는 기능 위에 멀티에이전트 조율과 세션 상태 관리를 얹는다. vanilla의 한계에 부딪히기 전에 OMC를 먼저 도입할 이유는 없다.
 
@@ -235,3 +235,8 @@ flowchart TD
 - [Claude Code Hooks 완전 가이드](/posts/claude-code-hooks-guide/) — 라이프사이클 이벤트와 settings.json 구조
 - [Claude Code MCP 서버 가이드](/posts/claude-code-mcp-server-guide/) — vanilla 확장 레이어로서의 MCP
 - [바이브 코딩 피로(Vibe Coding Fatigue)](/posts/vibe-coding-fatigue/) — AI 에이전트 과잉 도입의 부작용
+
+---
+
+> **정정 내역** · 2026-12-01 — 제목·설명·본문의 사용 기간 "6개월"을 "약 2개월"로 고쳤습니다. 이 블로그 저장소 git 이력상 OMC를 쓴 첫 커밋(2026-03-22, AQ 소개 글 작업 브랜치)부터 이 글 작성 커밋(2026-05-20)까지가 59일이라, 6개월은 사실과 달랐습니다.
+{: .prompt-info }

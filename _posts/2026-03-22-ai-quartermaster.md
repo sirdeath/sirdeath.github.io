@@ -4,7 +4,7 @@ author: sirdeath
 date: 2026-03-22 23:55:00 +0900
 categories: ["블로그 운영"]
 tags: [ai-quartermaster, workflow, claude-code]
-description: AI 기반 개발 워크플로우 자동화 도구 AI Quartermaster의 주요 기능과 설치·설정, aqm 명령어 흐름을 소개한다. 새 기능 개발 시나리오 예시도 담았다.
+description: AI 기반 개발 워크플로우 자동화 도구 AI Quartermaster의 주요 기능과 설정, aqm 명령어 흐름을 소개한다. 새 기능 개발 시나리오 예시도 담았다.
 math: false
 mermaid: true
 ---
@@ -34,26 +34,8 @@ mermaid: true
 
 ## 설치 및 설정
 
-### 시스템 요구사항
-- Node.js 18+ 또는 Python 3.8+
-- Git 2.0+
-- Claude API 액세스 권한
-
-### 설치 과정
-
-```bash
-# npm을 통한 설치
-npm install -g ai-quartermaster
-
-# 또는 pip을 통한 설치
-pip install ai-quartermaster
-
-# 초기 설정
-aqm init
-
-# AI 모델 설정
-aqm config --model claude-sonnet-4
-```
+> AI Quartermaster는 공개 배포되지 않은 개인 도구입니다. 처음 실었던 시스템 요구사항과 npm·pip 설치 명령은 실제로 없는 패키지의 것이라 지웠습니다.
+{: .prompt-warning }
 
 ### 환경 설정
 
@@ -197,24 +179,17 @@ AI Quartermaster는 다양한 개발 도구와 플랫폼을 지원합니다:
 
 AI Quartermaster는 개발 프로세스의 모든 단계에서 AI의 도움을 받아 생산성을 극대화하고 코드 품질을 향상시키는 혁신적인 도구입니다.
 
-### 주요 장점
-- **생산성 향상**: 평균 40-60% 개발 시간 단축
-- **품질 개선**: 일관된 코드 품질 및 표준 준수
-- **학습 효과**: AI 제안을 통한 개발자 역량 향상
-- **확장성**: 프로젝트 규모에 관계없이 효과적 적용
-
 현재는 베타 버전이지만, 지속적인 개선과 새로운 기능 추가를 통해 개발자들의 필수 도구가 될 것입니다.
 
 ## 다음 단계
 
-AI Quartermaster를 직접 체험해보고 피드백을 공유해 주세요:
-
-1. [GitHub Repository](https://github.com/sirdeath/ai-quartermaster)에서 최신 버전 확인
-2. [Documentation](https://docs.ai-quartermaster.dev)에서 자세한 사용법 학습
-3. [Community Discord](https://discord.gg/ai-quartermaster)에서 다른 개발자들과 경험 공유
+공개된 저장소·문서·커뮤니티는 없습니다(처음 실었던 링크 3개는 열리지 않아 지웠습니다).
 
 ---
 
 > **"AI Quartermaster와 함께 더 스마트하게, 더 효율적으로 개발하세요!"**
 
-*다음 포스트에서는 실제 프로젝트에 AI Quartermaster를 적용한 사례 연구를 다룰 예정입니다.*
+---
+
+> **정정 내역** · 2026-12-01 — 시스템 요구사항·설치 안내와 링크를 지웠습니다. npm·PyPI에 해당 패키지가 없고, 문서 도메인은 접속되지 않으며, GitHub 저장소는 비공개이고, Discord 초대는 무효였습니다. "주요 장점" 목록("평균 40-60% 개발 시간 단축" 등)은 측정 근거가 없어 지웠고, 공개 배포되지 않은 도구의 "다음 포스트 사례 연구" 예고도 지웠습니다.
+{: .prompt-info }
