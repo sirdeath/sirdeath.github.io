@@ -1745,9 +1745,9 @@ AI 병렬 작업의 미래는 **완전 자율적이고 지능적인 시스템**�
 
 - [OpenAI Swarm: Multi-Agent Orchestration Framework](https://github.com/openai/swarm)
 - [Microsoft AutoGen: Multi-Agent Conversation Framework](https://microsoft.github.io/autogen/)
-- [Claude Code Team Mode Documentation](https://docs.anthropic.com/claude/docs/claude-code-teams)
-- [Parallel Processing in AI Systems: A Comprehensive Survey](https://arxiv.org/abs/2024.03456)
-- [Multi-Agent Systems for Enterprise AI Applications](https://www.nature.com/articles/s41586-024-07123-4)
-- [Cost Optimization Strategies for Parallel AI Workloads](https://dl.acm.org/doi/10.1145/3580305.3599844)
 - [LangGraph: Workflow Orchestration for AI Agents](https://github.com/langchain-ai/langgraph)
-- [Distributed AI Computing: Performance and Scalability Analysis](https://ieeexplore.ieee.org/document/10234567)
+
+---
+
+> **정정 내역** · 2026-12-01 — 참고 자료 5건을 지웠습니다. arXiv 링크는 형식상 존재할 수 없는 ID, Nature·Claude 문서 링크는 없는 페이지, ACM 링크는 제목과 무관한 논문, IEEE 링크는 제목을 확인할 수 없었습니다.
+{: .prompt-info }

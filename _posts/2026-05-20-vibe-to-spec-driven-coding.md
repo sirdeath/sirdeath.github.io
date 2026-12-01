@@ -25,7 +25,7 @@ description: Karpathy의 vibe coding은 throwaway 코드를 전제했다. 프로
 
 2025년 2월 Andrej Karpathy가 X에 올린 vibe coding 소개글[^karpathy]은 빠르게 확산됐다. 그러나 그 글의 맥락을 함께 읽은 사람은 많지 않다. LLM에 완전히 몸을 맡기고 코드의 존재 자체를 잊는다는 묘사는 흥미롭지만, 그것이 적용되는 전제 조건이 있다. 바로 **버려도 되는 코드(throwaway code)** 또는 품질보다 속도가 절대적으로 우선되는 상황이다.
 
-[^karpathy]: Andrej Karpathy, X post, February 2025. <https://x.com/karpathy/status/1886192184808149289>
+[^karpathy]: Andrej Karpathy, X post, February 2025. <https://x.com/karpathy/status/1886192184808149383>
 
 프로덕션 서비스, 팀 공유 코드베이스, 장기 유지보수가 필요한 프로젝트에서 이 조건 없이 vibe coding을 그대로 적용하면 [이전 글에서 다룬 피로 패턴](/posts/vibe-coding-fatigue/)이 반드시 등장한다.
 
@@ -332,3 +332,8 @@ AI 에이전트가 강력해질수록, 그 에이전트를 올바른 방향으�
 - [바이브 코딩 피로(Vibe Coding Fatigue) — AI 개발자의 번아웃을 명명하다](/posts/vibe-coding-fatigue/)
 - [AI 코딩 하네스 구축 가이드 — 2026년 자동화 워크플로우 완전 정복](/posts/ai-coding-harness-guide/)
 - [AI 병렬 작업 구축 가이드 — 여러 AI를 동시에 운용하여 생산성 극대화하기](/posts/ai-parallel-workers-guide/)
+
+---
+
+> **정정 내역** · 2026-12-01 — Karpathy 게시물 링크의 ID가 틀려 열리지 않았습니다. 인용문 원문 게시물 주소로 고쳤습니다.
+{: .prompt-info }

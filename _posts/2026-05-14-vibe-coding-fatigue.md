@@ -25,7 +25,7 @@ description: 2026년 AI 코딩이 일상이 된 지금, 개발자들은 새로�
 
 > "There's a new kind of coding I call 'vibe coding', where you fully give in to the vibes, embrace exponentials, and forget that the code even exists."[^karpathy]
 
-[^karpathy]: Andrej Karpathy, X post, February 2025. <https://x.com/karpathy/status/1886192184808149289>
+[^karpathy]: Andrej Karpathy, X post, February 2025. <https://x.com/karpathy/status/1886192184808149383>
 
 LLM에게 의도만 전달하고, 세부 구현은 모델에게 맡기는 이 방식은 즉각적인 반향을 일으켰다. GitHub Copilot, Cursor, Claude Code, Codex CLI 등 도구들이 줄지어 "에이전트 모드"를 출시하면서 vibe coding은 실험에서 일상으로 전환됐다.
 
@@ -197,3 +197,8 @@ AQ 워크플로우에서 가장 역설적으로 효과적이었던 접근은 **�
 *관련 글:*
 - [AI 병렬 작업 구축 가이드 — 여러 AI를 동시에 운용하여 생산성 극대화하기](/posts/ai-parallel-workers-guide/)
 - [AI 코딩 하네스 구축 가이드 — 2026년 자동화 워크플로우 완전 정복](/posts/ai-coding-harness-guide/)
+
+---
+
+> **정정 내역** · 2026-12-01 — Karpathy 게시물 링크의 ID가 틀려 열리지 않았습니다. 인용문 원문 게시물 주소로 고쳤습니다.
+{: .prompt-info }

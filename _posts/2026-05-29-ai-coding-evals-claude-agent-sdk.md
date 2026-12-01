@@ -460,7 +460,7 @@ AI 코딩 에이전트의 evals는 "있으면 좋은 것"이 아니라 **"배포
 
 ### A등급 (본문 직접 인용 출처)
 
-[^demystify]: Anthropic, *"Demystifying Evals"* — Anthropic 엔지니어링 블로그. <https://www.anthropic.com/engineering/demystifying-evals>
+[^demystify]: Anthropic, *"Demystifying evals for AI agents"* — Anthropic 엔지니어링 블로그. <https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents>
 
 [^evaltool]: Anthropic, *Eval Tool 사용 가이드*. <https://docs.anthropic.com/en/docs/test-and-evaluate/eval-tool>
 
@@ -473,7 +473,6 @@ AI 코딩 에이전트의 evals는 "있으면 좋은 것"이 아니라 **"배포
 - InfoQ, *"Anthropic Introduces Agent-Based Code Review for Claude Code"*, 2026-04. <https://www.infoq.com/news/2026/04/claude-code-review/>
 - adwaitx, *"Claude Agent Skills Can Now Test, Benchmark, and Fix Themselves"* — 2026-03 Skill 자기 평가 업데이트 정리. <https://www.adwaitx.com/claude-agent-skills-skill-creator-evals/>
 - Promptfoo Docs, *"Claude Agent SDK Provider"* — 외부 eval 프레임워크의 Claude Agent SDK 연동. <https://www.promptfoo.dev/docs/providers/claude-agent-sdk/>
-- TribeAI, *"claude-evals — Production eval framework for Claude Agent SDK"* (OSS). Anthropic이 공개한 eval 패턴을 Native SDK Hook으로 구현한 50-case 골든셋 예시. <https://github.com/TribeAI/claude-evals>
 
 ---
 
@@ -481,3 +480,8 @@ AI 코딩 에이전트의 evals는 "있으면 좋은 것"이 아니라 **"배포
 - [AI 코드 리뷰 자동화 — 다중 에이전트 리뷰 패턴과 휴먼 게이트](/posts/ai-multi-agent-code-review/)
 - [Spec 기반 AI 코딩으로의 전환 — 바이브 코딩 너머](/posts/vibe-to-spec-driven-coding/)
 - [AI 기술부채 회수 전략 — Comprehension Debt 시대의 생존법](/posts/ai-generated-code-tech-debt/)
+
+---
+
+> **정정 내역** · 2026-12-01 — Anthropic 글 링크가 없는 주소여서 실제 글 주소·제목으로 고쳤고, 존재하지 않는 GitHub 저장소(TribeAI/claude-evals) 참고 항목을 지웠습니다.
+{: .prompt-info }

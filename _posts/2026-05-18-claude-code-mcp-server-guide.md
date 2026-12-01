@@ -515,7 +515,7 @@ Claude Code는 MCP 도구 호출 전에 **사용자 승인**을 요청합니다.
 
 ## 6. oh-my-claudecode의 MCP 운용 사례
 
-[oh-my-claudecode(OMC)](https://github.com/oh-my-claudecode/oh-my-claudecode)는 Claude Code 위에서 동작하는 멀티 에이전트 오케스트레이션 레이어입니다. OMC 자체가 여러 MCP 서버를 내부적으로 운용하는 좋은 실제 사례입니다.
+[oh-my-claudecode(OMC)](https://github.com/Yeachan-Heo/oh-my-claudecode)는 Claude Code 위에서 동작하는 멀티 에이전트 오케스트레이션 레이어입니다. OMC 자체가 여러 MCP 서버를 내부적으로 운용하는 좋은 실제 사례입니다.
 
 OMC의 핵심 MCP 서버들:
 
@@ -659,3 +659,8 @@ MCP는 Claude를 "범용 AI 어시스턴트"에서 "우리 팀의 도구를 아�
 - [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)
 - [공개 MCP 서버 목록](https://github.com/modelcontextprotocol/servers)
 - [Claude Code MCP 가이드](https://docs.anthropic.com/en/docs/claude-code/mcp)
+
+---
+
+> **정정 내역** · 2026-12-01 — oh-my-claudecode 저장소 링크가 없는 주소였습니다. 실제 저장소 주소로 고쳤습니다.
+{: .prompt-info }

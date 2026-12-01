@@ -1,5 +1,5 @@
 ---
-title: Comprehension Debt 6개월 실측 — AI 블로그 29편 운영의 부채 데이터
+title: Comprehension Debt 약 2개월 실측 — AI 블로그 29편 운영의 부채 데이터
 author: sirdeath
 date: 2026-06-08 10:00:00 +0900
 categories: ["블로그 운영"]
@@ -13,7 +13,7 @@ description: "AI 생성 콘텐츠 29편의 git log·PR 데이터로 Comprehensio
 
 ## 들어가며
 
-2026-05-23, 이 블로그는 Comprehension Debt를 이론으로 정의했다.[^original] 그 직후 본 블로그의 AI Quartermaster(AQ)는 추가로 16편을 더 작성해 총 29편이 됐다. 처음 13편이 2026년 3월에 집중됐고, 이후 매일 한 편씩 발행하는 구조로 전환했다. 그 2.5개월 동안 Comprehension Debt가 콘텐츠에서도 실제로 발생하고 회수 가능한지 측정할 수 있는 데이터가 쌓였다.
+2026-05-23, 이 블로그는 Comprehension Debt를 이론으로 정의했다.[^original] 그 직후 본 블로그의 AI Quartermaster(AQ)는 추가로 16편을 더 작성해 총 29편이 됐다. 처음 13편이 2026년 3월에 집중됐고, 이후 매일 한 편씩 발행하는 구조로 전환했다. 그 약 2개월 동안 Comprehension Debt가 콘텐츠에서도 실제로 발생하고 회수 가능한지 측정할 수 있는 데이터가 쌓였다.
 
 이 글은 그 데이터 회고다. `git log`와 PR 이력에서 추출한 수치를 기반으로, 어떤 유형의 글이 얼마나 빠르게 부채를 발생시키는지, 회수 전략이 실제로 효과가 있었는지 확인한다.
 
@@ -277,3 +277,8 @@ echo "=== 완료 ==="
 [^harnesses]: Anthropic Engineering, *"Effective harnesses for long-running agents"*, 2025-11-26. <https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents>. 장기 실행 에이전트의 부채 누적 시점.
 
 [^context]: Anthropic Engineering, *"Effective context engineering for AI agents"*, 2025-09-29. <https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents>. 컨텍스트 부채와 회수 가능성.
+
+---
+
+> **정정 내역** · 2026-12-01 — 제목의 "6개월"과 본문의 "2.5개월"을 "약 2개월"로 고쳤습니다. 측정한 데이터 창은 이 블로그 저장소 git 이력상 AQ 첫 커밋(2026-03-22)부터 이 글 작성 커밋(2026-05-20)까지 59일입니다.
+{: .prompt-info }
