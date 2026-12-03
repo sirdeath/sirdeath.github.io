@@ -1,4 +1,6 @@
 ---
+seo:
+  type: CollectionPage
 # 연재 탭 — 연재 정의는 _data/series.yml, 글은 front matter series·series_order
 title: 연재
 icon: fas fa-book-open

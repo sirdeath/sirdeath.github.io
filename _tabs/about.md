@@ -1,4 +1,5 @@
 ---
+description: AI 코딩 에이전트 여러 개를 동시에 지휘하며 일하는 개발자 소개. 역할이 다른 AI 세션을 나누어 굴리고 사람은 결정과 확인만 맡는 방식, 병법을 기록합니다.
 # the default layout is 'page'
 icon: fas fa-info-circle
 order: 4

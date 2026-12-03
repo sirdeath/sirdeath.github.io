@@ -3,6 +3,9 @@
   <meta name="naver-site-verification" content="{{ site.webmaster_verifications.naver | escape_once }}">
 {% endif %}
 
+
+<!-- 피드 자동 발견(BW-40) — 피드 리더·브라우저가 구독 주소를 찾게 한다(사이드바 RSS 아이콘은 링크일 뿐 발견용이 아니다). -->
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | absolute_url }}">
 <!-- 웹폰트(BW-44) — 테마 기본 글꼴(Source Sans Pro·Lato)엔 한글 글리프가 없어 독자 기기 글꼴로 떨어진다.
      Pretendard 는 동적 서브셋(필요한 글자 조각만 받는다), 코드 글꼴은 JetBrains Mono. 둘 다 실패하면 시스템 글꼴로 내려간다. -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
