@@ -12,8 +12,9 @@
 #   얕은 클론은 경계 커밋이 1줄로 보여 경고 없이 '만든 커밋뿐'으로 처리된다 — 배포 CI 는 fetch-depth: 0 이라 해당 없음.
 # - 비교 기준은 파일명 날짜 자정(+0900)이다 — 같은 날 게시 시각 이전 커밋은 업데이트로 남을 수 있다.
 # - 파일 rename 은 따라가지 않는다(--follow 없음, 종전 훅과 같다).
-# - 커밋 메시지에 SKIP_MARK([lastmod-skip])가 든 커밋도 건너뛴다 — 표기·링크·고지처럼 글 내용이 아닌
-#   일괄 손질용. squash 머지면 PR 제목·본문이 그 커밋 메시지가 되므로 PR 제목에 넣는다.
+# - 커밋 **제목 줄**에 SKIP_MARK([lastmod-skip])가 든 커밋도 건너뛴다 — 표기·링크·고지처럼 글 내용이 아닌
+#   일괄 손질용. 본문은 안 본다(squash 본문엔 개별 커밋 메시지가 다 들어가 표식을 *설명*만 한 줄도 걸린다).
+#   ⚠️ squash 머지 전용: PR 제목에 넣는다. merge commit·rebase 머지면 글을 고친 개별 커밋 제목엔 표식이 없어 안 먹힌다.
 # 메타 키를 새로 쓰기 시작하면 META_KEYS 에 더한다 — 빠진 키의 일괄 변경은 전 글을 '업데이트'로 만든다.
 
 require 'yaml'
@@ -59,15 +60,15 @@ module PostsLastmod
   end
 
   def lastmod(source, path, not_before = nil)
-    log = git(source, 'log', '--format=%H %ad', '--date=iso', '--', path).lines.map(&:strip).reject(&:empty?)
+    log = git(source, 'log', '--format=%H%x09%ad%x09%s', '--date=iso', '--', path).lines.map(&:strip).reject(&:empty?)
     if log.empty?
       Jekyll.logger.warn('lastmod:', "git 이력 없음 — #{path} (업데이트 표기 생략)") if defined?(Jekyll.logger)
       return nil
     end
     return nil if log.size <= 1 # 만든 커밋뿐
     log[0...-1].each do |line| # 맨 끝 = 글을 만든 커밋
-      sha, date = line.split(' ', 2)
-      next if git(source, 'show', '-s', '--format=%B', sha).include?(SKIP_MARK)
+      sha, date, subject = line.split("\t", 3)
+      next if subject.to_s.include?(SKIP_MARK)
       next if meta_only?(source, sha, path)
       return nil if not_before && Time.parse(date) < not_before # 게시 전 커밋
       return date
