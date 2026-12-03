@@ -86,7 +86,7 @@
 @media (prefers-color-scheme: dark) { :root:not([data-bs-theme]) { @include bw44-dark; } }
 
 /* 글꼴·한글 타이포 */
-body, h1, h2, h3, h4, h5, h6, .card-title, #sidebar, #topbar, #topbar-title, .post-meta, .pagination, #archives {
+body, h1, h2, h3, h4, h5, h6, .card-title, #sidebar, #topbar, #topbar-title, .post-meta, .pagination, #archives, #archives .date.day {
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
 }
 code, pre, kbd, .highlight { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }

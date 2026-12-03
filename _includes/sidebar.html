@@ -11,7 +11,7 @@
         {%- capture avatar_url -%}
           {% include media-url.html src=site.avatar %}
         {%- endcapture -%}
-        <img src="{{- avatar_url -}}" width="112" height="112" alt="홈으로 — {{ site.title }} 병 모노그램" onerror="this.style.display='none'">
+        <img src="{{- avatar_url -}}" width="112" height="112" alt="홈으로 — {{ site.title | escape }} 병 모노그램" onerror="this.style.display='none'">
       {%- endif -%}
     </a>
 
