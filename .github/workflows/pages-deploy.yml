@@ -9,6 +9,11 @@ on:
       - README.md
       - LICENSE
 
+  # 주 1회 재빌드 — "게시 후 N개월" 고지·사이드바 날짜가 빌드 시각 기준이라 글이 없는 동안 멈춘다.
+  # site-checks(월 00:00 UTC)와 겹치지 않게 30분 뒤.
+  schedule:
+    - cron: "30 0 * * 1" # 매주 월요일 09:30 KST
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
