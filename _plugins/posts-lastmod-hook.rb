@@ -12,6 +12,8 @@
 #   얕은 클론은 경계 커밋이 1줄로 보여 경고 없이 '만든 커밋뿐'으로 처리된다 — 배포 CI 는 fetch-depth: 0 이라 해당 없음.
 # - 비교 기준은 파일명 날짜 자정(+0900)이다 — 같은 날 게시 시각 이전 커밋은 업데이트로 남을 수 있다.
 # - 파일 rename 은 따라가지 않는다(--follow 없음, 종전 훅과 같다).
+# - 커밋 메시지에 SKIP_MARK([lastmod-skip])가 든 커밋도 건너뛴다 — 표기·링크·고지처럼 글 내용이 아닌
+#   일괄 손질용. squash 머지면 PR 제목·본문이 그 커밋 메시지가 되므로 PR 제목에 넣는다.
 # 메타 키를 새로 쓰기 시작하면 META_KEYS 에 더한다 — 빠진 키의 일괄 변경은 전 글을 '업데이트'로 만든다.
 
 require 'yaml'
@@ -23,6 +25,8 @@ module PostsLastmod
     tags categories description series series_order pin image published last_modified_at
     author math mermaid toc comments media_subpath
   ].freeze
+
+  SKIP_MARK = '[lastmod-skip]'.freeze
 
   FRONT_MATTER = /\A---\s*\n(.*?)\n---[ \t]*(?:\n|\z)(.*)\z/m
 
@@ -63,6 +67,7 @@ module PostsLastmod
     return nil if log.size <= 1 # 만든 커밋뿐
     log[0...-1].each do |line| # 맨 끝 = 글을 만든 커밋
       sha, date = line.split(' ', 2)
+      next if git(source, 'show', '-s', '--format=%B', sha).include?(SKIP_MARK)
       next if meta_only?(source, sha, path)
       return nil if not_before && Time.parse(date) < not_before # 게시 전 커밋
       return date
