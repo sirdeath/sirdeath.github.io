@@ -1,4 +1,4 @@
-# 오래된 글 고지 훅 — 문구·판정은 _includes/stale-notice.html 한 곳에 있다.
+# 오래된 글 고지 훅 — 문구·판정(게시 연·월 절대 날짜)은 _includes/stale-notice.html 한 곳에 있다.
 #
 # series.rb 와 같은 3단계다(같은 이유):
 # 1) posts pre_render: 본문 앞에 include 를 마커로 감싸 붙인다(Liquid 로 렌더되게).
