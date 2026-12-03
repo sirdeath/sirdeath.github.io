@@ -1352,3 +1352,5 @@ AI와 함께하는 개발의 새로운 시대에서 여러분이 더 창의적�
 **관련 도구 및 문서:**
 - [Claude Code 공식 문서](https://code.claude.com/docs/en/overview)
 - [OpenAI Codex 공식 문서](https://platform.openai.com/docs/guides/code)
+
+**이어 읽기** — [Cursor vs Claude Code vs Cline 실전 비교 2026](/posts/cursor-claude-code-cline-comparison-2026/) · [클라우드·백그라운드 코딩 에이전트 2026](/posts/cloud-background-coding-agents-2026/)
