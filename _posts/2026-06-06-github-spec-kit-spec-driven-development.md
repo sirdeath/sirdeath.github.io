@@ -6,7 +6,7 @@ categories: ["업계 동향"]
 tags: [spec-driven-development, claude-code, ai-agent]
 math: false
 mermaid: true
-description: Vibe→Spec 철학의 도구화 공백을 메운다. GitHub Spec Kit의 Specify CLI 설치부터 커맨드 체인 4단계·보조 커맨드·Hooks·Subagent·Evals 워크플로우와의 결합 지점, 그리고 Spec Slop 함정과 constitution vs CLAUDE.md 책임 분리까지 정리했다.
+description: 'Vibe→Spec 철학을 도구로 옮긴 GitHub Spec Kit — Specify CLI 설치, 커맨드 체인 4단계, Hooks·Subagent·Evals 결합 지점, Spec Slop 함정, constitution vs CLAUDE.md 책임 분리까지 정리했다.'
 ---
 
 ## 들어가며

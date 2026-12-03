@@ -6,7 +6,7 @@ categories: ["에이전트 설계"]
 tags: [security, claude-code, ai-agent, mcp]
 math: false
 mermaid: true
-description: AI 코딩 에이전트를 노리는 Prompt Injection 위협과 Anthropic 공식 가드레일, 실제 보고된 취약점, 커뮤니티 방어 패턴을 계층 방어 관점으로 정리했다. 외부 컨텐츠 격리 → 격리 컨텍스트 → 도구 권한 게이트 3계층 방어 모델과 운영 체크리스트를 포함한 보안 가이드.
+description: 'AI 코딩 에이전트를 노리는 Prompt Injection 위협과 Anthropic 공식 가드레일, 실제 보고된 취약점을 정리하고, 외부 컨텐츠 격리 → 격리 컨텍스트 → 도구 권한 게이트 3계층 방어 모델과 운영 체크리스트를 제시한다.'
 ---
 
 ## 들어가며

@@ -6,7 +6,7 @@ categories: ["Claude Code", "사용 후기"]
 tags: [claude-code, oh-my-claudecode, multi-agent, skills]
 math: false
 mermaid: true
-description: "OMC(oh-my-claudecode) v4.x를 Jekyll 콘텐츠 파이프라인에 약 2개월간 적용한 사용자 시각 후기. 도움된 영역·사용자 환경 미스매치 영역·vanilla Claude Code로 충분한 영역·OMC가 필수인 영역을 비교표·호출 예시·Mermaid 의사결정 다이어그램으로 정리한다."
+description: 'OMC(oh-my-claudecode) v4.x를 Jekyll 콘텐츠 파이프라인에 약 2개월 적용한 사용자 후기. 도움된 영역·환경 미스매치 영역·vanilla로 충분한 영역·OMC가 필수인 영역을 비교표와 의사결정 다이어그램으로 정리한다.'
 ---
 
 ## 이 글의 범위

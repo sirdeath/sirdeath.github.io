@@ -113,6 +113,10 @@ avatar: /assets/img/avatar-monogram.svg
 # 사이트 공통 공유 썸네일(자체 호스팅 1200×630). _data/series.yml 에 cover 를 둔 연재의 글은 그 표지가 이긴다.
 social_preview_image: /assets/img/og/site.png # string, local or CORS resources
 
+# Atom 피드(/feed.xml)에 실을 최근 글 수 — assets/feed.xml(테마 덮어쓰기)이 읽는다. 테마 기본은 5편.
+feed:
+  posts_limit: 20
+
 # boolean type, the global switch for TOC in posts.
 toc: true
 

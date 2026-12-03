@@ -6,7 +6,7 @@ categories: ["에이전트 설계"]
 tags: [anthropic, design-patterns, workflow, ai-agent, multi-agent, python]
 math: false
 mermaid: true
-description: Anthropic 2024-12-19 발행 "Building Effective Agents"를 한국어로 정밀 분석. workflows vs agents 정의, Augmented LLM, 5가지 워크플로우 패턴, 3대 원칙(simplicity·transparency·ACI)을 원문 인용과 Python 스켈레톤으로 정리한다.
+description: 'Anthropic "Building Effective Agents"(2024-12-19) 한국어 정밀 분석. workflows vs agents, Augmented LLM, 워크플로우 패턴 5가지, 3대 원칙을 원문 인용과 Python 스켈레톤으로 정리한다.'
 ---
 
 ## 들어가며
