@@ -27,6 +27,11 @@ module SeoMeta
     site.config['url'].to_s.chomp('/') + site.config['baseurl'].to_s + path.to_s
   end
 
+  # <script> 안에 그대로 들어가므로 "</" 를 "<\/" 로 — 값에 </script> 가 섞여도 스크립트가 일찍 닫히지 않게(JSON 으로는 같은 값).
+  def ld_json(obj)
+    JSON.generate(obj).gsub('</', '<\\/')
+  end
+
   def replace_meta(html, attr, name, value)
     esc = CGI.escapeHTML(value)
     html.sub(/(<meta #{attr}="#{Regexp.escape(name)}" content=")[^"]*(")/) { "#{$1}#{esc}#{$2}" }
@@ -83,5 +88,30 @@ Jekyll::Hooks.register :posts, :post_render do |post|
     'name' => site.config.dig('social', 'name') || site.config['title'],
     'url' => SeoMeta.absolute(site, '/')
   }
-  post.output = post.output.sub(SeoMeta::LD_RE) { "#{$1} #{JSON.generate(ld)}#{$3}" }
+  post.output = post.output.sub(SeoMeta::LD_RE) { "#{$1} #{SeoMeta.ld_json(ld)}#{$3}" }
+end
+
+# 4) documents(tabs) post_render: 탭(About·태그·카테고리·아카이브·연재)의 og:title·twitter:title·JSON-LD headline 을
+#    <title> 과 같은 로케일 탭 이름으로. jekyll-seo-tag 는 front matter title(영어 About·Tags…)을 쓰는데
+#    Chirpy <title> 은 로케일 tabs[키] 를 쓴다.
+# 탭은 Page 가 아니라 tabs 컬렉션 Document 라 :documents 에 건다.
+Jekyll::Hooks.register :documents, :post_render do |page|
+  next unless page.collection&.label == 'tabs' && page.output
+  m = %r{<title>([^<]*)</title>}.match(page.output)
+  next unless m
+  sep = " | #{page.site.config['title']}"
+  name = CGI.unescapeHTML(m[1]).delete_suffix(sep).strip
+  next if name.empty?
+  html = SeoMeta.replace_meta(page.output, 'property', 'og:title', name)
+  html = SeoMeta.replace_meta(html, 'name', 'twitter:title', name)
+  if (ld_m = SeoMeta::LD_RE.match(html))
+    begin
+      ld = JSON.parse(ld_m[2])
+      ld['headline'] = name if ld.key?('headline')
+      html = html.sub(SeoMeta::LD_RE) { "#{$1} #{SeoMeta.ld_json(ld)}#{$3}" }
+    rescue JSON::ParserError
+      Jekyll.logger.warn('seo-meta:', "JSON-LD 파싱 실패 — #{page.url}")
+    end
+  end
+  page.output = html
 end
