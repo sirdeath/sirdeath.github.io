@@ -112,14 +112,14 @@ flowchart TD
     E --> E2["tasks.md\n세분화 태스크"]
     E2 --> F["/speckit.implement\n에이전트 슬래시 커맨드"]
 
-    style B fill:#e3f2fd,stroke:#1565c0
-    style B2 fill:#bbdefb,stroke:#1565c0
-    style C fill:#e8f5e9,stroke:#2e7d32
-    style C2 fill:#c8e6c9,stroke:#2e7d32
-    style D fill:#fff3e0,stroke:#e65100
-    style D2 fill:#ffe0b2,stroke:#e65100
-    style E fill:#fce4ec,stroke:#c62828
-    style E2 fill:#f8bbd0,stroke:#c62828
+    style B fill:#e3f2fd,stroke:#1565c0,color:#1a1a1a
+    style B2 fill:#bbdefb,stroke:#1565c0,color:#1a1a1a
+    style C fill:#e8f5e9,stroke:#2e7d32,color:#1a1a1a
+    style C2 fill:#c8e6c9,stroke:#2e7d32,color:#1a1a1a
+    style D fill:#fff3e0,stroke:#e65100,color:#1a1a1a
+    style D2 fill:#ffe0b2,stroke:#e65100,color:#1a1a1a
+    style E fill:#fce4ec,stroke:#c62828,color:#1a1a1a
+    style E2 fill:#f8bbd0,stroke:#c62828,color:#1a1a1a
     style F fill:#4caf50,color:#fff
 ```
 

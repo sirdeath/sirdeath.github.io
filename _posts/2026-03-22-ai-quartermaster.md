@@ -189,6 +189,8 @@ AI Quartermaster는 개발 프로세스의 모든 단계에서 AI의 도움을 �
 
 > **"AI Quartermaster와 함께 더 스마트하게, 더 효율적으로 개발하세요!"**
 
+**이어 읽기** — [AI Quartermaster 운영 회고 — 환각 패턴 도감 7가지](/posts/aq-hallucination-catalog-7-patterns/) · [Comprehension Debt 약 2.5개월 실측](/posts/comprehension-debt-6months-measured/)
+
 ---
 
 > **정정 내역** · 2026-12-01 — 시스템 요구사항·설치 안내와 링크를 지웠습니다. npm·PyPI에 해당 패키지가 없고, 문서 도메인은 접속되지 않으며, GitHub 저장소는 비공개이고, Discord 초대는 무효였습니다. "주요 장점" 목록("평균 40-60% 개발 시간 단축" 등)은 측정 근거가 없어 지웠고, 공개 배포되지 않은 도구의 "다음 포스트 사례 연구" 예고도 지웠습니다.

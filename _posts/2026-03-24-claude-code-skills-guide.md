@@ -9,6 +9,9 @@ math: false
 mermaid: true
 ---
 
+> 이 글은 2026-03 기준 OMC(oh-my-claudecode) 스킬 중심입니다. Claude Code 공식 Skills 시스템의 최신 내용은 → [Claude Code Skills 시스템 2026 — Custom Commands 합병과 context fork 패턴](/posts/claude-code-skills-system-2026/)
+{: .prompt-tip }
+
 ## 소개
 
 Claude Code의 **스킬(Skills)** 기능은 반복적인 워크플로우를 자동화하는 강력한 도구입니다. 하지만 한국어 자료가 부족해 많은 개발자들이 이 기능을 제대로 활용하지 못하고 있습니다.
@@ -847,3 +850,10 @@ Claude Code의 스킬 시스템은 계속 발전하고 있습니다. Learner 시
 4. **공유**: 유용한 스킬을 커뮤니티에 공유하기
 
 *다음 포스트에서는 실제 프로젝트에 스킬을 적용한 사례와 성과 측정 방법을 다룰 예정입니다.*
+
+**이어 읽기** — [Claude Code 스킬 작성 팁](/posts/claude-code-skills-tips/) · [Claude Code Skills 시스템 2026 — Custom Commands 합병과 context fork 패턴](/posts/claude-code-skills-system-2026/)
+
+---
+
+> **정정 내역** · 2026-12-01 — 도식(mermaid) 구문만 고쳤습니다(괄호·경로가 든 라벨 3개를 따옴표로 감쌈). 본문 내용은 2026-03 게시 당시 기준입니다.
+{: .prompt-info }

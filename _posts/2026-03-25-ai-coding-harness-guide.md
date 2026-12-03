@@ -413,6 +413,8 @@ AI 코딩 하네스는 단순히 코드 생성을 자동화하는 것을 넘어�
 
 앞으로 AI가 더욱 발전할수록 하네스 엔지니어링의 중요성은 더욱 커질 것입니다. 지금부터 준비하여 미래의 개발 환경을 선도해보세요.
 
+**이어 읽기** — [AI 에이전트 컨텍스트 엔지니어링 — 메모리·하네스·다중 에이전트 통합 설계](/posts/context-engineering-for-ai-agents/) · [Claude Agent SDK 실전 빌드 가이드](/posts/claude-agent-sdk-build-your-first-agent/)
+
 ---
 
 ## Sources

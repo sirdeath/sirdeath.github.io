@@ -262,6 +262,8 @@ flowchart TD
 
 어느 도구도 "항상 최선"이 아니다. 팀의 워크플로우, 이슈 품질, 보안 정책, 예산이 선택을 결정한다.
 
+**이어 읽기** — [Claude Agent SDK 실전 빌드 가이드](/posts/claude-agent-sdk-build-your-first-agent/)
+
 ---
 
 ## 참고

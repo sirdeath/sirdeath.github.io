@@ -9,6 +9,9 @@ math: false
 mermaid: true
 ---
 
+> 이 글은 2026-03 기준 OMC(oh-my-claudecode) 스킬 중심입니다. Claude Code 공식 Skills 시스템의 최신 내용은 → [Claude Code Skills 시스템 2026 — Custom Commands 합병과 context fork 패턴](/posts/claude-code-skills-system-2026/)
+{: .prompt-tip }
+
 ## 들어가며
 
 Claude Code 스킬을 실제로 활용하다 보면 공식 문서에서 다루지 않는 수많은 노하우와 팁이 필요합니다. 이 글은 실전에서 스킬을 효과적으로 작성하고 운영하며 겪은 경험을 바탕으로 한 실용적인 팁 모음입니다.
@@ -463,3 +466,5 @@ echo "$(date): 스킬명=$SKILL_NAME, 평점=$rating" >> .omc/feedback.log
 > **"완벽한 스킬은 존재하지 않습니다. 지속적으로 개선하는 스킬만 있을 뿐입니다."**
 
 *다음 포스트에서는 Claude Code 스킬을 활용한 실제 프로젝트 사례를 다룰 예정입니다.*
+
+**이어 읽기** — [Claude Code 스킬 작성 완전 가이드](/posts/claude-code-skills-guide/) · [Claude Code Skills 시스템 2026 — Custom Commands 합병과 context fork 패턴](/posts/claude-code-skills-system-2026/)

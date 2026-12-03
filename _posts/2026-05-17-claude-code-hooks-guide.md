@@ -597,6 +597,8 @@ Claude Code Hooks는 AI 에이전트를 **예측 가능하고 안전하게** 운
 
 훅을 잘 설계하면 AI 에이전트가 범하기 쉬운 실수들을 사전에 차단하면서도, 반복 작업을 자동화해 개발자의 실질적 생산성을 높일 수 있다. AI의 창의성은 살리되, 결정론적으로 제어해야 하는 영역은 훅으로 확보하는 것이 핵심이다.
 
+**이어 읽기** — [AI 코딩 에이전트 보안 — Prompt Injection 방어](/posts/ai-coding-agent-prompt-injection-defense/) · [GitHub Spec Kit 실전 가이드](/posts/github-spec-kit-spec-driven-development/)
+
 ---
 
 ## 참고

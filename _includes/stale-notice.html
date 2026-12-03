@@ -1,0 +1,13 @@
+{%- comment -%}
+  오래된 글 고지. 게시 후 180일이 지난 글의 본문 맨 위에 한 줄을 붙인다(_plugins/stale-notice.rb 가 끼운다).
+  문구는 절대 날짜(게시 연·월)라 빌드 시점과 무관하게 참이다. 180일 판정만 빌드 시각(site.time) 기준이다.
+  front matter `stale_notice: false` 면 그 글엔 붙이지 않는다.
+{%- endcomment -%}
+{%- if page.stale_notice != false -%}
+  {%- assign _now = site.time | date: '%s' | plus: 0 -%}
+  {%- assign _pub = page.date | date: '%s' | plus: 0 -%}
+  {%- assign _days = _now | minus: _pub | divided_by: 86400 -%}
+  {%- if _days >= 180 -%}
+<blockquote class="prompt-info stale-notice"><p>{{ page.date | date: '%Y년 %-m월' }}에 쓴 글입니다 — 도구 기능·버전·가격은 그 뒤 바뀌었을 수 있습니다.</p></blockquote>
+  {%- endif -%}
+{%- endif -%}

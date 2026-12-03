@@ -1739,6 +1739,8 @@ AI 병렬 작업의 미래는 **완전 자율적이고 지능적인 시스템**�
 
 **지금 바로 시작하세요.** 미래는 준비된 자에게 먼저 옵니다.
 
+**이어 읽기** — [Claude Code 서브에이전트 설계 패턴](/posts/claude-code-subagents-patterns/) · [AI 코드 리뷰 자동화 — 다중 에이전트 리뷰 패턴](/posts/ai-multi-agent-code-review/)
+
 ---
 
 ## Sources
