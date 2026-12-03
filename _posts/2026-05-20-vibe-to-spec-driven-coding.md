@@ -155,9 +155,9 @@ flowchart LR
     G1 -->|통과| G2
     G2 -->|통과| G3
 
-    style G1 fill:#e8f5e9,stroke:#4caf50
-    style G2 fill:#fff3e0,stroke:#ff9800
-    style G3 fill:#fce4ec,stroke:#e91e63
+    style G1 fill:#e8f5e9,stroke:#4caf50,color:#1a1a1a
+    style G2 fill:#fff3e0,stroke:#ff9800,color:#1a1a1a
+    style G3 fill:#fce4ec,stroke:#e91e63,color:#1a1a1a
 ```
 
 게이트는 AI를 불신해서 두는 것이 아니다. **책임과 의도를 명확히 하기 위해** 둔다. AI 에이전트는 스펙을 실행하는 데 탁월하지만, 스펙이 올바른지 판단하는 것은 여전히 사람의 몫이다.

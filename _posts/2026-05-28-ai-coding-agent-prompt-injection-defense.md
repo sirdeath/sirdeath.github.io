@@ -250,9 +250,9 @@ graph TB
         C
     end
 
-    style L1 fill:#fef3c7,stroke:#f59e0b
-    style L2 fill:#dbeafe,stroke:#3b82f6
-    style L3 fill:#d1fae5,stroke:#10b981
+    style L1 fill:#fef3c7,stroke:#f59e0b,color:#1a1a1a
+    style L2 fill:#dbeafe,stroke:#3b82f6,color:#1a1a1a
+    style L3 fill:#d1fae5,stroke:#10b981,color:#1a1a1a
     style E fill:#fee2e2,stroke:#ef4444,color:#991b1b
     style D fill:#d1fae5,stroke:#10b981,color:#065f46
 ```

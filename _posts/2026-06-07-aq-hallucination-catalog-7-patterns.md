@@ -40,12 +40,12 @@ flowchart TD
     E --> G["사람 최종 검토"]
     G --> H["머지"]
 
-    style A fill:#e3f2fd,stroke:#1565c0
-    style B fill:#e8f5e9,stroke:#2e7d32
-    style C fill:#fff3e0,stroke:#e65100
-    style D fill:#fce4ec,stroke:#c62828
-    style F fill:#fce4ec,stroke:#c62828
-    style E fill:#e8f5e9,stroke:#2e7d32
+    style A fill:#e3f2fd,stroke:#1565c0,color:#1a1a1a
+    style B fill:#e8f5e9,stroke:#2e7d32,color:#1a1a1a
+    style C fill:#fff3e0,stroke:#e65100,color:#1a1a1a
+    style D fill:#fce4ec,stroke:#c62828,color:#1a1a1a
+    style F fill:#fce4ec,stroke:#c62828,color:#1a1a1a
+    style E fill:#e8f5e9,stroke:#2e7d32,color:#1a1a1a
     style H fill:#4caf50,color:#fff
 ```
 

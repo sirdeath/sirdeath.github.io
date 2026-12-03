@@ -69,8 +69,8 @@ flowchart TD
         LD -->|"완료 판단"| AO[출력]
     end
 
-    style WF fill:#e8f4f8,stroke:#2980b9
-    style AG fill:#fef9e7,stroke:#f39c12
+    style WF fill:#e8f4f8,stroke:#2980b9,color:#1a1a1a
+    style AG fill:#fef9e7,stroke:#f39c12,color:#1a1a1a
 ```
 
 워크플로우에서는 코드가 LLM을 언제, 어떻게 호출할지 결정한다. 에이전트에서는 LLM이 다음 단계를 스스로 선택한다.
