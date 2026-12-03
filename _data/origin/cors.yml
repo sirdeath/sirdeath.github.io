@@ -1,0 +1,4 @@
+# 테마(jekyll-theme-chirpy) _data/origin/cors.yml 중 바꿀 키만 둔다 — 나머지는 테마 값이 깊은 병합으로 그대로 쓰인다.
+# 웹폰트: 테마 기본(Lato·Source Sans Pro)은 한글 글리프가 없어 이 블로그 화면에 쓰이지 않는다 → 코드 글꼴 JetBrains Mono 로 바꿔 끼운다.
+# (본문 글꼴 Pretendard 는 _includes/metadata-hook.html, 글꼴 지정은 assets/css/jekyll-theme-chirpy.scss)
+webfonts: https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap

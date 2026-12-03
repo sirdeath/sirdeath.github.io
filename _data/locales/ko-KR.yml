@@ -1,6 +1,10 @@
 # 테마(jekyll-theme-chirpy) ko-KR 로케일 중 바꿀 키만 둔다 — 나머지는 테마 값이 깊은 병합으로 그대로 쓰인다.
 # 테마 업그레이드 뒤에도 키 이름이 같은지 확인한다(_data/locales/ko-KR.yml in the gem).
 
+# 모바일 글 화면 상단 제목(테마 기본 "포스트") — 홈·카테고리 라벨과 결을 맞춘다
+layout:
+  post: 글
+
 # 푸터 크레딧(영어 문장 → 한국어)
 meta: ":PLATFORM · :THEME 테마로 만들었습니다"
 
