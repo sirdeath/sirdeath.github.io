@@ -2,7 +2,10 @@
 ---
 
 @use 'abstracts/variables' with (
-  $theme: '{{ site.theme_mode }}'
+  $theme: '{{ site.theme_mode }}',
+  /* 테마 기본 글꼴(Lato·Source Sans Pro)은 Google Fonts 링크째 뺐다(_data/origin/cors.yml) — 남은 사용처(글 설명·목차 버튼·알림 등)도 Pretendard 로 */
+  $font-family-base: ('Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif),
+  $font-family-heading: ('Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif)
 );
 
 /* prettier-ignore */
@@ -56,6 +59,7 @@
   --btn-border-color: #e3e6eb; --tag-border: #e3e6eb;
   --toc-highlight: #1d4e89; --blockquote-border-color: #c9a227;
   --highlight-bg-color: #f6f7f9; --language-border-color: #e3e6eb; --inline-code-bg: rgb(31 42 55 / 7%);
+  --highlight-lineno-color: #656d76; /* 코드 줄번호 — 배경 대비 4.89(테마 #9e9e9e 는 2.5) */
   --bw44-gold: #c9a227; --bw44-gold-text: #8a6d0b; --bw44-content-underline: #a5841a; /* 흰 바탕 3.55:1 */
   --bw44-card-border: #e5e8ed; --bw44-card-hover-border: #1d4e89;
 }
@@ -72,6 +76,7 @@
   --btn-border-color: #263041; --tag-border: #263041;
   --toc-highlight: #d9b44a; --blockquote-border-color: #8a7330;
   --highlight-bg-color: #0d1218; --language-border-color: #232b37;
+  --highlight-lineno-color: #8b949e; /* 코드 줄번호 — 배경 대비 6.11 */
   --bw44-gold: #d9b44a; --bw44-gold-text: #d9b44a; --bw44-content-underline: #8a7330;
   --bw44-card-border: #232b37; --bw44-card-hover-border: #93b8ee;
 }
@@ -142,3 +147,32 @@ blockquote { border-left-width: 3px !important; }
 #related-posts .card h4 { font-size: 1.05rem; font-weight: 700; line-height: 1.45; color: var(--heading-color); }
 .post-navigation .btn { border-color: var(--bw44-card-border); }
 .post-navigation .btn:not(.disabled):hover { border-color: var(--bw44-card-hover-border); }
+
+/* 건너뛰기 링크(_layouts/default.html) — 평소엔 숨기고 키보드 포커스 때만 왼쪽 위에 보인다 */
+.skip-link {
+  position: absolute; left: 0.75rem; top: -3rem; z-index: 1100;
+  padding: 0.5rem 1rem; border-radius: 0.375rem;
+  background: var(--bw44-gold); color: #1a1a1a !important; font-weight: 600; text-decoration: none;
+  &:focus, &:focus-visible { top: 0.75rem; outline: 2px solid #1a1a1a; outline-offset: 2px; }
+}
+main#main:focus { outline: none; }
+
+/* 홈 머리말이 h1 이 되며(A-2) 붙는 제목 기본 모양을 걷어 종전 모양을 지킨다 — 크기·굵기는 위 .home-intro-title 규칙이 정한다 */
+.home-intro h1.home-intro-title { margin: 0; font-size: inherit; line-height: inherit; letter-spacing: normal; }
+@media all and (min-width: 850px) {
+  .home-intro h1.home-intro-title { font-size: 1.75rem; line-height: 1.35; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
+}
+
+/* 화면에선 숨기고 보조기기엔 읽히게(테마 번들에 bootstrap visually-hidden 이 빠져 있다) — 홈 2쪽 이후 페이지 h1 */
+.visually-hidden {
+  position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important;
+  overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+
+/* 좁은 화면 홈 소개 띠의 '소개 보기' 링크 — 색만으로 구별되지 않게 밑줄(넓은 화면은 위 머리말 규칙의 밑선) */
+@media all and (max-width: 849.98px) {
+  .home-intro a { text-decoration: underline; text-underline-offset: 0.2em; }
+}
+
+/* 이전/다음 글 버튼 위 라벨 — 테마는 attr(aria-label) 을 찍는데 aria-label 에 글 제목을 넣었으므로(_includes/post-nav.html) 라벨만 담은 data-label 을 찍는다 */
+.post-navigation .btn::before { content: attr(data-label); }

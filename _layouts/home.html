@@ -3,7 +3,7 @@ layout: default
 ---
 
 {%- comment -%}
-  jekyll-theme-chirpy 7.6.0 _layouts/home.html 사본 + 'home-intro' 블록 하나만 추가했다.
+  jekyll-theme-chirpy 7.6.0 _layouts/home.html 사본 + 'home-intro' 블록(머리말 = 페이지 h1)·2쪽 이후 숨김 h1 을 추가하고 카드 제목을 h1→h2 로 바꿨다.
   테마를 올릴 때(Gemfile ~> 7.6) 이 파일을 새 판 home.html 로 다시 복사하고 그 블록만 다시 넣는다.
 {%- endcomment -%}
 
@@ -51,10 +51,15 @@ layout: default
   {% endfor %}
 {% endif %}
 
+{% unless paginator.page == 1 %}
+  <!-- 2쪽부터는 머리말이 없어 페이지 제목(h1)을 화면 밖에 둔다 — 페이지당 h1 하나 -->
+  <h1 class="visually-hidden">{{ site.title }} — 글 목록 {{ paginator.page }}쪽</h1>
+{% endunless %}
+
 {% if paginator.page == 1 %}
   <!-- 홈 머리 소개 한 줄 — 좁은 화면(850px 미만)은 금색 띠, 넓은 화면은 머리말로 보인다(모양 = assets/css). 문구 첫 줄 = _config.yml tagline -->
   <div class="home-intro">
-    <span class="home-intro-title">{{ site.tagline }}</span>
+    <h1 class="home-intro-title">{{ site.tagline }}</h1>
     AI 코딩 에이전트를 직접 굴린 기록과 도구 해설을 남깁니다. <a href="{{ '/about/' | relative_url }}">소개 보기 →</a>
   </div>
 {% endif %}
@@ -107,7 +112,7 @@ layout: default
 
         <div class="col-md-{{ card_body_col }}">
           <div class="card-body d-flex flex-column">
-            <h1 class="card-title my-2 mt-md-0">{{ post.title }}</h1>
+            <h2 class="card-title my-2 mt-md-0">{{ post.title }}</h2>
 
             <div class="card-text content mt-0 mb-3">
               <p>{% include post-summary.html %}</p>

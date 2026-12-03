@@ -1,0 +1,41 @@
+<!-- Navigation buttons at the bottom of the post. -->
+{%- comment -%}
+  jekyll-theme-chirpy 7.6.0 _includes/post-nav.html 사본 — 링크의 aria-label 에 보이는 글 제목을 함께 넣었다
+  (접근 가능한 이름이 화면 글자를 포함해야 음성 입력·스크린리더 사용자가 같은 이름으로 부른다).
+  테마 CSS 는 버튼 위 작은 라벨을 attr(aria-label) 로 찍으므로, 라벨은 data-label 로 옮겨 찍는다(assets/css).
+{%- endcomment -%}
+
+<nav class="post-navigation d-flex justify-content-between" aria-label="Post Navigation">
+  {% assign previous = site.data.locales[include.lang].post.button.previous %}
+  {% assign next = site.data.locales[include.lang].post.button.next %}
+
+  {% if page.previous.url %}
+    <a
+      href="{{ site.baseurl }}{{ page.previous.url }}"
+      class="btn btn-outline-primary"
+      aria-label="{{ previous }}: {{ page.previous.title | escape }}"
+      data-label="{{ previous }}"
+    >
+      <p>{{ page.previous.title }}</p>
+    </a>
+  {% else %}
+    <div class="btn btn-outline-primary disabled" aria-label="{{ previous }}" data-label="{{ previous }}">
+      <p>-</p>
+    </div>
+  {% endif %}
+
+  {% if page.next.url %}
+    <a
+      href="{{ site.baseurl }}{{page.next.url}}"
+      class="btn btn-outline-primary"
+      aria-label="{{ next }}: {{ page.next.title | escape }}"
+      data-label="{{ next }}"
+    >
+      <p>{{ page.next.title }}</p>
+    </a>
+  {% else %}
+    <div class="btn btn-outline-primary disabled" aria-label="{{ next }}" data-label="{{ next }}">
+      <p>-</p>
+    </div>
+  {% endif %}
+</nav>
