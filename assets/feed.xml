@@ -38,7 +38,9 @@ permalink: /feed.xml
     <id>{{ post_absolute_url }}</id>
     <content type="text/html" src="{{ post_absolute_url }}" />
     <author>
-      <name>{{ post.author | default: site.social.name }}</name>
+      {%- comment -%} front matter 의 author 는 _data/authors.yml 의 키다 — 표시 이름은 그 항목의 name 에서 읽는다. {%- endcomment -%}
+      {%- assign post_author = site.data.authors[post.author] -%}
+      <name>{{ post_author.name | default: post.author | default: site.social.name }}</name>
     </author>
 
   {% if post.categories %}
