@@ -27,5 +27,6 @@ AI 코딩 에이전트 **여러 개를 동시에 지휘하며** 일하는 개발
 
 ## 연락·구독
 
-- GitHub: [sirdeath](https://github.com/sirdeath) · 메일은 사이드바의 봉투 아이콘
+- GitHub: [sirdeath](https://github.com/sirdeath) — backwater 의 코드 계정 · 메일 backwater.dev@gmail.com(사이드바 봉투 아이콘)
+- 2026년 12월에 블로그 이름을 sirdeath 에서 backwater 로 바꿨습니다(주소는 그대로).
 - 새 글 받아 보기: [RSS 피드](/feed.xml)
