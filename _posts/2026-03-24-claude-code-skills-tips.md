@@ -465,6 +465,4 @@ echo "$(date): 스킬명=$SKILL_NAME, 평점=$rating" >> .omc/feedback.log
 
 > **"완벽한 스킬은 존재하지 않습니다. 지속적으로 개선하는 스킬만 있을 뿐입니다."**
 
-*다음 포스트에서는 Claude Code 스킬을 활용한 실제 프로젝트 사례를 다룰 예정입니다.*
-
 **이어 읽기** — [Claude Code 스킬 작성 완전 가이드](/posts/claude-code-skills-guide/) · [Claude Code Skills 시스템 2026 — Custom Commands 합병과 context fork 패턴](/posts/claude-code-skills-system-2026/)

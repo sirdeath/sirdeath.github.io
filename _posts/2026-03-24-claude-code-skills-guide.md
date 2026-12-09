@@ -849,8 +849,6 @@ Claude Code의 스킬 시스템은 계속 발전하고 있습니다. Learner 시
 3. **커스터마이징**: 자주 하는 작업을 스킬로 만들기
 4. **공유**: 유용한 스킬을 커뮤니티에 공유하기
 
-*다음 포스트에서는 실제 프로젝트에 스킬을 적용한 사례와 성과 측정 방법을 다룰 예정입니다.*
-
 **이어 읽기** — [Claude Code 스킬 작성 팁](/posts/claude-code-skills-tips/) · [Claude Code Skills 시스템 2026 — Custom Commands 합병과 context fork 패턴](/posts/claude-code-skills-system-2026/)
 
 ---
